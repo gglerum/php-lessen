@@ -155,7 +155,35 @@ Los het daarna op zonder `instanceof`, in een tweede method `countVisitorsPolymo
 
 **Hint:** Bij de tweede versie krijgt `Ticket` een gewone method `getVisitors(): int` die `1` teruggeeft. Welke child moet deze overschrijven?
 
-### Opgave 5: Voorspel de uitvoer
+### Opgave 5: Mag dit?
+
+Gegeven deze parent:
+
+```PHP
+class Weapon
+{
+    public function hit(int $force): int
+    {
+        return $force;
+    }
+}
+```
+
+Hieronder staan zeven manieren om `hit()` in een child `Sword extends Weapon` te schrijven:
+
+1. `public function hit(int $force, int $bonus): int`
+2. `public function hit(int $force, int $bonus = 0): int`
+3. `public function hit(int|float $force): int`
+4. `public function hit(int $force): string`
+5. `protected function hit(int $force): int`
+6. `public function hit($force): int`
+7. `public function hit(int $force): ?int`
+
+Bepaal eerst bij elke versie of PHP hem toestaat en schrijf in een comment waarom wel of niet. Maak daarna voor elke versie een apart bestand met `Weapon` en `Sword` en kijk of je gelijk had. Bij de versies die niet mogen, schrijf je de melding van PHP in de comment.
+
+**Hint:** Vraag jezelf bij elke versie af: kan code die met een `Weapon` werkt ook met deze `Sword` werken? Denk aan wat je aan `hit()` meegeeft en wat je terugkrijgt.
+
+### Opgave 6: Voorspel de uitvoer
 
 Hieronder staan vijf stukjes code. Gebruik de classes van opgave 2. Bepaal bij elk stukje wat PHP doet voordat je het draait en schrijf het antwoord in een comment. Zet daarna de code in een bestand en kijk of je gelijk had.
 
