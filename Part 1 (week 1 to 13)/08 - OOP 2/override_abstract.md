@@ -173,7 +173,7 @@ abstract class Combatant
 {
     // ... properties, constructor, takeDamage() en getters zoals eerst
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 ```
 
@@ -184,7 +184,7 @@ class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -196,20 +196,20 @@ class Enemy extends Combatant
 
     // ...
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
 }
 ```
 
-Een speler wordt sterker met ervaring, een vijand met zijn dreigingsniveau. Dit is ook wat de diagrammen laten zien: `Player` en `Enemy` hebben allebei een `attack()`, maar ze doen iets anders.
+Een speler wordt sterker met ervaring, een vijand met zijn dreigingsniveau. Dit is ook wat de diagrammen laten zien: `Player` en `Enemy` hebben allebei een `getAttackDamage()`, maar ze doen iets anders.
 
 PHP controleert dit voor je:
 - `new Combatant(...)` geeft `Cannot instantiate abstract class Combatant`.
-- Een class die van `Combatant` erft maar `attack()` niet schrijft, geeft een Fatal error.
+- Een class die van `Combatant` erft maar `getAttackDamage()` niet schrijft, geeft een Fatal error.
 
-Het verschil met een gewone parent: bij een gewone method die je overschrijft mag de child kiezen. Bij een abstracte method **moet** de child hem schrijven. Zo weet je zeker dat elke `Combatant` die je tegenkomt een `attack()` heeft.
+Het verschil met een gewone parent: bij een gewone method die je overschrijft mag de child kiezen. Bij een abstracte method **moet** de child hem schrijven. Zo weet je zeker dat elke `Combatant` die je tegenkomt een `getAttackDamage()` heeft.
 
 Een abstracte class mag ook gewone methods hebben. `takeDamage()` heeft gewoon een body en werkt voor iedereen hetzelfde. Zie `abstract_classes.php`.
 
@@ -219,7 +219,7 @@ Een paar regels om te onthouden:
 - **Een class met een abstracte method moet zelf abstract zijn.** Anders geeft PHP `Class A declares abstract method f() and must therefore be declared abstract`. Andersom hoeft het niet: een abstracte class zonder abstracte methods mag, bijvoorbeeld om te voorkomen dat iemand er een object van maakt.
 - **Een abstracte method is `public` of `protected`.** Abstract en `private` samen kan niet, want een `private` method kan de child nooit schrijven.
 - **De implementatie in de child volgt dezelfde regels als bij een override.** Dat zijn de regels voor de signature uit de les polymorphism (extra parameters alleen als ze optioneel zijn, een return type dat gelijk of smaller is en een zichtbaarheid die gelijk of ruimer is). Een `protected` abstracte method mag in de child dus `public` worden. Past de implementatie niet, dan geeft PHP `must be compatible with`.
-- **Een abstracte method hoeft alleen de verplichte parameters te noemen.** De child mag er optionele aan toevoegen, zoals `attack(int $baseDamage, bool $critical = false)`.
+- **Een abstracte method hoeft alleen de verplichte parameters te noemen.** De child mag er optionele aan toevoegen, zoals `getAttackDamage(int $baseDamage, bool $critical = false)`.
 - **De constructor is hier geen uitzondering.** Een abstracte `__construct()` moet de child wel volgen, anders geeft PHP `must be compatible with`.
 - **Een abstracte class mag de verplichting doorgeven.** Een class die van een abstracte class erft en niet alle abstracte methods schrijft, moet zelf ook `abstract` zijn. De verplichting gaat dan naar zijn children.
 
@@ -228,13 +228,13 @@ abstract class Combatant
 {
     abstract protected function getAttackBonus(): int;
 
-    abstract public function attack(int $baseDamage): int;
+    abstract public function getAttackDamage(int $baseDamage): int;
 }
 
-// Boss schrijft attack(), maar niet getAttackBonus(), dus Boss blijft abstract
+// Boss schrijft getAttackDamage(), maar niet getAttackBonus(), dus Boss blijft abstract
 abstract class Boss extends Combatant
 {
-    public function attack(int $baseDamage): int
+    public function getAttackDamage(int $baseDamage): int
     {
         return $baseDamage + $this->getAttackBonus() * 2;
     }
@@ -277,14 +277,14 @@ De voorbeelden gebruiken het rollenspel uit de vorige les. Run ze met `php besta
 
 1. [override.php](./example/override_abstract/override.php) overschrijft `describe()` en `takeDamage()`, met en zonder `parent::`.
 2. [final_keyword.php](./example/override_abstract/final_keyword.php) verbiedt het overschrijven van een method en het erven van een class met `final`.
-3. [abstract_classes.php](./example/override_abstract/abstract_classes.php) maakt `Combatant` abstract met een abstracte `attack()`.
+3. [abstract_classes.php](./example/override_abstract/abstract_classes.php) maakt `Combatant` abstract met een abstracte `getAttackDamage()`.
 4. [abstract_rules.php](./example/override_abstract/abstract_rules.php) laat de regels van abstracte methods zien: zichtbaarheid, optionele parameters en een abstracte class die de verplichting doorgeeft.
 
 ## Labs
 
 Open [index.html](./example/override_abstract/lab/index.html) in je browser, je hoeft niets te installeren. Werkt de opmaak niet, start dan `php -S localhost:8090` in de map `example/override_abstract/lab`.
 
-1. [objects.html](./example/override_abstract/lab/objects.html) is Lab 1. Een step debugger met drie scenario's: een method die wordt overschreven met `parent::`, vervangen of uitbreiden van `describe()` en een abstracte class met een `attack()` per child.
+1. [objects.html](./example/override_abstract/lab/objects.html) is Lab 1. Een step debugger met drie scenario's: een method die wordt overschreven met `parent::`, vervangen of uitbreiden van `describe()` en een abstracte class met een `getAttackDamage()` per child.
 2. [predict_output.html](./example/override_abstract/lab/predict_output.html) is Lab 2. Zes scenario's waarbij je eerst voorspelt wat er gebeurt, zoals een method die vervangen of uitgebreid is, een abstracte class aanmaken en een class die de abstracte method niet schrijft.
 3. [bughunt.html](./example/override_abstract/lab/bughunt.html) is Lab 3. Twee scripts die iets anders doen dan bedoeld: een override zonder `parent::takeDamage()` en een `new` op een abstracte class.
 

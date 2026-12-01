@@ -173,14 +173,14 @@ abstract class Combatant
         $this->armorRating = $armorRating;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -196,7 +196,7 @@ class Enemy extends Combatant
         $this->threatLevel = $threatLevel;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -204,8 +204,8 @@ class Enemy extends Combatant
 
 $player = new Player("Aragorn", 100, 5);
 $enemy = new Enemy("Goblin", 30, 2, 3);
-echo $player->attack() . "\n";
-echo $enemy->attack();
+echo $player->getAttackDamage() . "\n";
+echo $enemy->getAttackDamage();
 CODE,
         ['20', '12'],
     ],

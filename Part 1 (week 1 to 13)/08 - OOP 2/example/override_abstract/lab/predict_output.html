@@ -46,14 +46,14 @@
         return $this-&gt;name . " (" . $this-&gt;health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this-&gt;experiencePoints, 10);
     }
@@ -74,7 +74,7 @@ class Npc extends Combatant
         return $this-&gt;name . " zegt: \"" . $this-&gt;dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -106,7 +106,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this-&gt;threatLevel * 4;
     }
@@ -161,21 +161,21 @@ echo $enemy->getHealth() . "\\n";`,
         why: 'De eerste aanroep: 10 schade min 2 armor is 8, dus health wordt 22. De tweede: 50 min 2 is 48, dus health wordt -26 (er is geen minimum). Omdat health nu <= 0 is, toont Enemy::takeDamage() de melding voordat het script de health toont.',
     },
     {
-        title: 'Elke child zijn eigen attack()',
+        title: 'Elke child zijn eigen getAttackDamage()',
         question: 'Wat toont het script?',
         code: `$player = new Player("Aragorn", 100, 5);
 $enemy = new Enemy("Goblin", 30, 2, "een dolk", 3);
 
-echo $player->attack() + $enemy->attack();`,
+echo $player->getAttackDamage() + $enemy->getAttackDamage();`,
         options: ['32', '15', '22'],
         correct: 0,
-        why: 'Player::attack() geeft 10 + 100 / 10 = 20 terug en Enemy::attack() geeft 3 * 4 = 12. Samen is dat 32. Beide classes hebben dezelfde method, maar elk met zijn eigen berekening.',
+        why: 'Player::getAttackDamage() geeft 10 + 100 / 10 = 20 terug en Enemy::getAttackDamage() geeft 3 * 4 = 12. Samen is dat 32. Beide classes hebben dezelfde method, maar elk met zijn eigen berekening.',
     },
     {
         title: 'Een object van een abstracte class',
         question: 'Wat gebeurt er met deze regel?',
         code: `$combatant = new Combatant("Onbekend", 10, 0);`,
-        options: ['Er ontstaat een Combatant zonder aanval', 'PHP geeft een Error', 'Er ontstaat een Combatant, maar attack() geeft een Error'],
+        options: ['Er ontstaat een Combatant zonder aanval', 'PHP geeft een Error', 'Er ontstaat een Combatant, maar getAttackDamage() geeft een Error'],
         correct: 1,
         why: 'Van een abstracte class kun je geen object maken. PHP geeft meteen een Error: "Cannot instantiate abstract class Combatant".',
     },
@@ -185,9 +185,9 @@ echo $player->attack() + $enemy->attack();`,
         code: `class Merchant extends Combatant
 {
 }`,
-        options: ['Het werkt: Merchant heeft gewoon geen aanval', 'PHP geeft een Fatal error, omdat Merchant attack() niet schrijft', 'Merchant krijgt de attack() van Combatant'],
+        options: ['Het werkt: Merchant heeft gewoon geen aanval', 'PHP geeft een Fatal error, omdat Merchant getAttackDamage() niet schrijft', 'Merchant krijgt de getAttackDamage() van Combatant'],
         correct: 1,
-        why: 'attack() is abstract: Combatant heeft geen body en elke child moet hem zelf schrijven. Merchant doet dat niet, dus PHP geeft meteen een Fatal error, nog voor er iets draait.',
+        why: 'getAttackDamage() is abstract: Combatant heeft geen body en elke child moet hem zelf schrijven. Merchant doet dat niet, dus PHP geeft meteen een Fatal error, nog voor er iets draait.',
     },
 ];
 

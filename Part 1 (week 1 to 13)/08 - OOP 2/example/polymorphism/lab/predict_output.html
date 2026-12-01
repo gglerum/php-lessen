@@ -46,14 +46,14 @@
         return $this-&gt;health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this-&gt;experiencePoints, 10);
     }
@@ -61,7 +61,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -84,7 +84,7 @@ class Enemy extends Combatant
         return $this-&gt;loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this-&gt;threatLevel * 4;
     }
@@ -111,14 +111,14 @@ const scenarios = [
         question: 'Wat toont het script? Elke echo eindigt met een nieuwe regel.',
         code: `function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . ": " . $combatant->attack() . "\\n";
+    echo $combatant->getName() . ": " . $combatant->getAttackDamage() . "\\n";
 }
 
 announce(new Player("Aragorn", 100, 5));
 announce(new Npc("Bob", 40, 0));`,
-        options: ['Aragorn: 20 en daarna Bob: 1', 'Een TypeError, want een Player en een Npc zijn geen Combatant', 'Een Error, want Combatant heeft geen attack() met een body'],
+        options: ['Aragorn: 20 en daarna Bob: 1', 'Een TypeError, want een Player en een Npc zijn geen Combatant', 'Een Error, want Combatant heeft geen getAttackDamage() met een body'],
         correct: 0,
-        why: 'Een Player en een Npc erven van Combatant, dus ze passen in een parameter van het type Combatant. PHP kijkt bij $combatant->attack() naar het object zelf: bij de Player is dat 10 + 100 / 10 = 20 en bij de Npc 1. Dat de method in Combatant abstract is maakt niet uit: elk echt object heeft hem.',
+        why: 'Een Player en een Npc erven van Combatant, dus ze passen in een parameter van het type Combatant. PHP kijkt bij $combatant->getAttackDamage() naar het object zelf: bij de Player is dat 10 + 100 / 10 = 20 en bij de Npc 1. Dat de method in Combatant abstract is maakt niet uit: elk echt object heeft hem.',
     },
     {
         title: 'Verschillende soorten in een array',
@@ -131,12 +131,12 @@ announce(new Npc("Bob", 40, 0));`,
 
 $total = 0;
 foreach ($combatants as $combatant) {
-    $total = $total + $combatant->attack();
+    $total = $total + $combatant->getAttackDamage();
 }
 echo $total;`,
         options: ['33', '3, het aantal Combatants', 'Een Error: in een array mogen geen verschillende soorten staan'],
         correct: 0,
-        why: 'Een array mag objecten van verschillende classes bevatten, ook als ze alleen een parent delen. Bij elke ronde draait de attack() van het object zelf: 20 + 12 + 1 = 33.',
+        why: 'Een array mag objecten van verschillende classes bevatten, ook als ze alleen een parent delen. Bij elke ronde draait de getAttackDamage() van het object zelf: 20 + 12 + 1 = 33.',
     },
     {
         title: 'Een object dat geen Combatant is',
@@ -147,11 +147,11 @@ echo $total;`,
 
 function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . ": " . $combatant->attack() . "\\n";
+    echo $combatant->getName() . ": " . $combatant->getAttackDamage() . "\\n";
 }
 
 announce(new Potion());`,
-        options: ['Het werkt: announce() toont iets met de Potion', 'PHP geeft een TypeError, want een Potion is geen Combatant', 'PHP geeft pas een Error als announce() attack() aanroept'],
+        options: ['Het werkt: announce() toont iets met de Potion', 'PHP geeft een TypeError, want een Potion is geen Combatant', 'PHP geeft pas een Error als announce() getAttackDamage() aanroept'],
         correct: 1,
         why: 'Een Potion erft niet van Combatant. PHP controleert het type zodra je announce() aanroept en geeft een TypeError: "announce(): Argument #1 ($combatant) must be of type Combatant, Potion given". De body van de functie wordt dan niet eens uitgevoerd.',
     },
@@ -228,32 +228,32 @@ rest(new Npc("Bob", 40, 0));`,
         question: 'Wat gebeurt er met dit script?',
         code: `class Boss extends Enemy
 {
-    public function attack(int $bonus): int
+    public function getAttackDamage(int $bonus): int
     {
-        return parent::attack() + $bonus;
+        return parent::getAttackDamage() + $bonus;
     }
 }`,
-        options: ['Het werkt: Boss heeft nu een attack() met een bonus', 'PHP geeft een Fatal error, want Boss vraagt meer dan Enemy', 'Het werkt zolang je attack() nooit zonder argument aanroept'],
+        options: ['Het werkt: Boss heeft nu een getAttackDamage() met een bonus', 'PHP geeft een Fatal error, want Boss vraagt meer dan Enemy', 'Het werkt zolang je getAttackDamage() nooit zonder argument aanroept'],
         correct: 1,
-        why: 'Code die met een Enemy werkt roept attack() zonder argument aan. Een Boss met een verplichte parameter zou daar niet tegen kunnen. PHP controleert dit al bij het inlezen van de class en geeft een Fatal error: "Declaration of Boss::attack(int $bonus): int must be compatible with Enemy::attack(): int".',
+        why: 'Code die met een Enemy werkt roept getAttackDamage() zonder argument aan. Een Boss met een verplichte parameter zou daar niet tegen kunnen. PHP controleert dit al bij het inlezen van de class en geeft een Fatal error: "Declaration of Boss::getAttackDamage(int $bonus): int must be compatible with Enemy::getAttackDamage(): int".',
     },
     {
         title: 'Een extra optionele parameter',
         question: 'Wat toont het script? Elke echo eindigt met een nieuwe regel.',
         code: `class Boss extends Enemy
 {
-    public function attack(bool $critical = false): int
+    public function getAttackDamage(bool $critical = false): int
     {
-        return parent::attack() * ($critical ? 2 : 1);
+        return parent::getAttackDamage() * ($critical ? 2 : 1);
     }
 }
 
 $boss = new Boss("Smaug", 500, 20, "goud", 5);
-echo $boss->attack() . "\\n";
-echo $boss->attack(true) . "\\n";`,
+echo $boss->getAttackDamage() . "\\n";
+echo $boss->getAttackDamage(true) . "\\n";`,
         options: ['20 en 20', '20 en 40', 'PHP geeft een Fatal error, want de parameters verschillen'],
         correct: 1,
-        why: 'De extra parameter heeft een standaardwaarde, dus attack() zonder argument werkt nog precies als bij Enemy: 5 * 4 = 20. Met true verdubbelt Boss de aanval naar 40. Een extra optionele parameter is toegestaan, een verplichte niet.',
+        why: 'De extra parameter heeft een standaardwaarde, dus getAttackDamage() zonder argument werkt nog precies als bij Enemy: 5 * 4 = 20. Met true verdubbelt Boss de aanval naar 40. Een extra optionele parameter is toegestaan, een verplichte niet.',
     },
 ];
 

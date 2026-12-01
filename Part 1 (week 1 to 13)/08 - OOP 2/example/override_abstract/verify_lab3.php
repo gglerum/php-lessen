@@ -163,7 +163,7 @@ abstract class Combatant
         $this->armorRating = $armorRating;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Enemy extends Combatant
@@ -176,14 +176,14 @@ class Enemy extends Combatant
         $this->threatLevel = $threatLevel;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
 }
 
 $enemy = new Combatant("Goblin", 30, 2);
-echo $enemy->attack();
+echo $enemy->getAttackDamage();
 CODE,
         ['Fatal error: Uncaught Error: Cannot instantiate abstract class Combatant'],
     ],
@@ -203,7 +203,7 @@ abstract class Combatant
         $this->armorRating = $armorRating;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Enemy extends Combatant
@@ -216,14 +216,14 @@ class Enemy extends Combatant
         $this->threatLevel = $threatLevel;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
 }
 
 $enemy = new Enemy("Goblin", 30, 2, 3);
-echo $enemy->attack();
+echo $enemy->getAttackDamage();
 CODE,
         ['12'],
     ],

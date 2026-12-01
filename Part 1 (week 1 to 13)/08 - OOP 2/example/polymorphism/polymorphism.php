@@ -31,14 +31,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -46,7 +46,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -69,7 +69,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -78,7 +78,7 @@ class Enemy extends Combatant
 // Het parameter type is de PARENT. Elke Player, Npc en Enemy is ook een Combatant, dus alle drie mogen erin.
 function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . " valt aan voor " . $combatant->attack() . " schade\n";
+    echo $combatant->getName() . " valt aan voor " . $combatant->getAttackDamage() . " schade\n";
 }
 
 announce(new Player("Aragorn", 100, 5));
@@ -88,7 +88,7 @@ announce(new Enemy("Goblin", 30, 2, "een dolk", 3));
 echo "\n";
 
 // Ook in een array kunnen verschillende soorten naast elkaar staan.
-// Bij elke aanroep van attack() kijkt PHP naar het object zelf, niet naar het type van de variabele.
+// Bij elke aanroep van getAttackDamage() kijkt PHP naar het object zelf, niet naar het type van de variabele.
 $combatants = [
     new Player("Aragorn", 100, 5),
     new Npc("Barkeeper Bob", 40, 0),
@@ -98,8 +98,10 @@ $combatants = [
 $total = 0;
 foreach ($combatants as $combatant) {
     // $combatant::class is de naam van de echte class van het object
-    echo $combatant::class . ": " . $combatant->attack() . "\n";
-    $total = $total + $combatant->attack();
+    // we vragen de schade één keer op en gebruiken hem twee keer
+    $damage = $combatant->getAttackDamage();
+    echo $combatant::class . ": " . $damage . "\n";
+    $total = $total + $damage;
 }
 echo "Samen: " . $total . "\n";
 
@@ -109,7 +111,7 @@ echo "\n";
 // announce() kent Archer niet, maar hoeft ook niet te veranderen.
 class Archer extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 7;
     }

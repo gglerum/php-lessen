@@ -22,14 +22,14 @@ abstract class Combatant
         return $this->name;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -37,7 +37,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -53,7 +53,7 @@ class Enemy extends Combatant
         $this->threatLevel = $threatLevel;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -62,17 +62,17 @@ class Enemy extends Combatant
 // Zonder polymorphism: één functie per soort Combatant, met steeds dezelfde code
 function announcePlayer(Player $player): void
 {
-    echo $player->getName() . " valt aan voor " . $player->attack() . " schade\n";
+    echo $player->getName() . " valt aan voor " . $player->getAttackDamage() . " schade\n";
 }
 
 function announceNpc(Npc $npc): void
 {
-    echo $npc->getName() . " valt aan voor " . $npc->attack() . " schade\n";
+    echo $npc->getName() . " valt aan voor " . $npc->getAttackDamage() . " schade\n";
 }
 
 function announceEnemy(Enemy $enemy): void
 {
-    echo $enemy->getName() . " valt aan voor " . $enemy->attack() . " schade\n";
+    echo $enemy->getName() . " valt aan voor " . $enemy->getAttackDamage() . " schade\n";
 }
 
 announcePlayer(new Player("Aragorn", 100, 5));
@@ -84,11 +84,11 @@ announceEnemy(new Enemy("Goblin", 30, 2, 3));
 function announceAny(Combatant $combatant): void
 {
     if ($combatant instanceof Player) {
-        $damage = $combatant->attack();
+        $damage = $combatant->getAttackDamage();
     } elseif ($combatant instanceof Npc) {
-        $damage = $combatant->attack();
+        $damage = $combatant->getAttackDamage();
     } elseif ($combatant instanceof Enemy) {
-        $damage = $combatant->attack();
+        $damage = $combatant->getAttackDamage();
     } else {
         $damage = 0;
     }

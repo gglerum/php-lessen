@@ -30,14 +30,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -45,7 +45,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -68,7 +68,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -111,4 +111,4 @@ showLoot($enemy);
 showLoot($player);
 
 // Let op: gebruik instanceof niet om te kiezen WAT er gebeurt per soort (zoals in without_polymorphism.php).
-// Dat is precies wat een method per child (zoals attack()) voor je oplost.
+// Dat is precies wat een method per child (zoals getAttackDamage()) voor je oplost.

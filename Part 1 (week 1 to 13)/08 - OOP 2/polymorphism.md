@@ -13,14 +13,14 @@ abstract class Combatant
 
     // constructor, takeDamage(), getName() en getHealth() zoals eerst
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -28,7 +28,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -38,7 +38,7 @@ class Enemy extends Combatant
 {
     // ...
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -54,17 +54,17 @@ Stel dat we een bericht willen tonen als iemand aanvalt. Zonder iets nieuws schr
 ```PHP
 function announcePlayer(Player $player): void
 {
-    echo $player->getName() . " valt aan voor " . $player->attack() . " schade\n";
+    echo $player->getName() . " valt aan voor " . $player->getAttackDamage() . " schade\n";
 }
 
 function announceNpc(Npc $npc): void
 {
-    echo $npc->getName() . " valt aan voor " . $npc->attack() . " schade\n";
+    echo $npc->getName() . " valt aan voor " . $npc->getAttackDamage() . " schade\n";
 }
 
 function announceEnemy(Enemy $enemy): void
 {
-    echo $enemy->getName() . " valt aan voor " . $enemy->attack() . " schade\n";
+    echo $enemy->getName() . " valt aan voor " . $enemy->getAttackDamage() . " schade\n";
 }
 ```
 
@@ -74,11 +74,11 @@ Drie keer dezelfde code. Het kan ook met één functie die zelf kijkt wat voor s
 function announceAny(Combatant $combatant): void
 {
     if ($combatant instanceof Player) {
-        $damage = $combatant->attack();
+        $damage = $combatant->getAttackDamage();
     } elseif ($combatant instanceof Npc) {
-        $damage = $combatant->attack();
+        $damage = $combatant->getAttackDamage();
     } elseif ($combatant instanceof Enemy) {
-        $damage = $combatant->attack();
+        $damage = $combatant->getAttackDamage();
     } else {
         $damage = 0;
     }
@@ -96,7 +96,7 @@ Het kan veel simpeler. Kijk nog eens naar de parameter van `announceAny()`: die 
 ```PHP
 function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . " valt aan voor " . $combatant->attack() . " schade\n";
+    echo $combatant->getName() . " valt aan voor " . $combatant->getAttackDamage() . " schade\n";
 }
 
 announce(new Player("Aragorn", 100, 5));
@@ -112,9 +112,9 @@ Goblin valt aan voor 12 schade
 
 Dat is **polymorphism**: een object van een child gebruiken op de plek waar de parent verwacht wordt, terwijl elke child zich op zijn eigen manier gedraagt. Het woord betekent "veel vormen": `$combatant` is hier steeds een andere vorm.
 
-Let op wat er gebeurt bij `$combatant->attack()`. De functie weet niet welke soort hij krijgt, maar dat hoeft ook niet. PHP kijkt bij het uitvoeren naar het **object zelf**, niet naar het type dat bij de parameter staat, en voert de `attack()` van dat object uit. Bij de `Player` is dat die van `Player` en bij de `Enemy` die van `Enemy`.
+Let op wat er gebeurt bij `$combatant->getAttackDamage()`. De functie weet niet welke soort hij krijgt, maar dat hoeft ook niet. PHP kijkt bij het uitvoeren naar het **object zelf**, niet naar het type dat bij de parameter staat, en voert de `getAttackDamage()` van dat object uit. Bij de `Player` is dat die van `Player` en bij de `Enemy` die van `Enemy`.
 
-Dit is ook waarom abstracte methods zo handig zijn. Omdat `attack()` in `Combatant` abstract is, weet PHP zeker dat elke child hem heeft. De functie kan hem dus altijd aanroepen.
+Dit is ook waarom abstracte methods zo handig zijn. Omdat `getAttackDamage()` in `Combatant` abstract is, weet PHP zeker dat elke child hem heeft. De functie kan hem dus altijd aanroepen.
 
 Het werkt ook in een array en een loop, waar de soorten door elkaar kunnen staan:
 
@@ -127,8 +127,9 @@ $combatants = [
 
 $total = 0;
 foreach ($combatants as $combatant) {
-    echo $combatant::class . ": " . $combatant->attack() . "\n";
-    $total = $total + $combatant->attack();
+    $damage = $combatant->getAttackDamage();
+    echo $combatant::class . ": " . $damage . "\n";
+    $total = $total + $damage;
 }
 echo "Samen: " . $total . "\n";
 ```
@@ -147,7 +148,7 @@ Het mooiste is wat er gebeurt als er een nieuwe soort bij komt:
 ```PHP
 class Archer extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 7;
     }
@@ -251,7 +252,7 @@ function showLoot(Combatant $combatant): void
 
 Dit is een goed gebruik van `instanceof`: je wilt iets doen dat alleen een `Enemy` kan.
 
-Gebruik `instanceof` dus niet om te bepalen **wat er per soort gebeurt**, zoals in `announceAny()` aan het begin. Dat lost een method per child zoals `attack()` veel beter op. Staan er in jouw code lange `if ... instanceof ... elseif ... instanceof` ketens? Dan mist er meestal een method in de parent. Zie `instanceof.php`.
+Gebruik `instanceof` dus niet om te bepalen **wat er per soort gebeurt**, zoals in `announceAny()` aan het begin. Dat lost een method per child zoals `getAttackDamage()` veel beter op. Staan er in jouw code lange `if ... instanceof ... elseif ... instanceof` ketens? Dan mist er meestal een method in de parent. Zie `instanceof.php`.
 
 ## Wat mag een override veranderen?
 
@@ -388,7 +389,7 @@ De voorbeelden gebruiken het rollenspel uit de vorige lessen. Run ze met `php be
 Open [index.html](./example/polymorphism/lab/index.html) in je browser, je hoeft niets te installeren. Werkt de opmaak niet, start dan `php -S localhost:8090` in de map `example/polymorphism/lab`.
 
 1. [objects.html](./example/polymorphism/lab/objects.html) is Lab 1. Een step debugger met drie scenario's: één functie die drie soorten `Combatant` aankan, twee `Combatant` objecten die elkaar aanvallen en `instanceof`.
-2. [predict_output.html](./example/polymorphism/lab/predict_output.html) is Lab 2. Tien scenario's waarbij je eerst voorspelt wat er gebeurt, zoals welke `attack()` draait, een object van een andere class, een method die alleen een child heeft, `instanceof` bij broers en een override met een extra parameter.
+2. [predict_output.html](./example/polymorphism/lab/predict_output.html) is Lab 2. Tien scenario's waarbij je eerst voorspelt wat er gebeurt, zoals welke `getAttackDamage()` draait, een object van een andere class, een method die alleen een child heeft, `instanceof` bij broers en een override met een extra parameter.
 3. [bughunt.html](./example/polymorphism/lab/bughunt.html) is Lab 3. Twee scripts die iets anders doen dan bedoeld: een object dat geen `Combatant` is en een method die alleen een `Enemy` heeft.
 
 Met `php verify_lab1.php` tot en met `php verify_lab3.php` (in de map `example/polymorphism`) controleer je dat de antwoorden in de labs kloppen met wat PHP echt doet.

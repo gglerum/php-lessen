@@ -91,7 +91,7 @@
         <mxCell id="c_player_sep" parent="c_player" style="line;strokeWidth=1;fillColor=none;strokeColor=#6c8ebf;" value="" vertex="1">
           <mxGeometry height="8" width="190" y="66" as="geometry" />
         </mxCell>
-        <mxCell id="c_player_meth" parent="c_player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" value="+ attack()&#xa;+ level_up()" vertex="1">
+        <mxCell id="c_player_meth" parent="c_player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" value="+ get_attack_damage()&#xa;+ level_up()" vertex="1">
           <mxGeometry height="50" width="190" y="74" as="geometry" />
         </mxCell>
         <mxCell id="c_npc" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Npc" vertex="1">
@@ -118,7 +118,7 @@
         <mxCell id="c_enemy_sep" parent="c_enemy" style="line;strokeWidth=1;fillColor=none;strokeColor=#b85450;" value="" vertex="1">
           <mxGeometry height="8" width="190" y="134" as="geometry" />
         </mxCell>
-        <mxCell id="c_enemy_meth" parent="c_enemy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" value="+ attack()&#xa;- talk()&#xa;+ drop_loot()" vertex="1">
+        <mxCell id="c_enemy_meth" parent="c_enemy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" value="+ get_attack_damage()&#xa;- talk()&#xa;+ drop_loot()" vertex="1">
           <mxGeometry height="50" width="190" y="142" as="geometry" />
         </mxCell>
         <mxCell id="e_part_ent" edge="1" parent="1" source="c_participant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=0;strokeWidth=1.5;" target="c_entity">

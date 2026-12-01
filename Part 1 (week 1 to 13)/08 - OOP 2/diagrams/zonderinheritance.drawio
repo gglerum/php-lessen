@@ -13,7 +13,7 @@
         <mxCell id="c_player_sep" parent="c_player" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" value="" vertex="1">
           <mxGeometry height="8" width="200" y="156" as="geometry" />
         </mxCell>
-        <mxCell id="c_player_meth" parent="c_player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ attack()&#xa;+ take_damage()&#xa;+ roll_dice()&#xa;+ level_up()" vertex="1">
+        <mxCell id="c_player_meth" parent="c_player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ get_attack_damage()&#xa;+ take_damage()&#xa;+ roll_dice()&#xa;+ level_up()" vertex="1">
           <mxGeometry height="96" width="200" y="164" as="geometry" />
         </mxCell>
         <mxCell id="c_npc" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Npc" vertex="1">
@@ -37,7 +37,7 @@
         <mxCell id="c_enemy_sep" parent="c_enemy" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#b85450;" value="" vertex="1">
           <mxGeometry height="8" width="200" y="171" as="geometry" />
         </mxCell>
-        <mxCell id="c_enemy_meth" parent="c_enemy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ attack()&#xa;+ take_damage()&#xa;+ roll_dice()&#xa;+ drop_loot()" vertex="1">
+        <mxCell id="c_enemy_meth" parent="c_enemy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ get_attack_damage()&#xa;+ take_damage()&#xa;+ roll_dice()&#xa;+ drop_loot()" vertex="1">
           <mxGeometry height="96" width="200" y="179" as="geometry" />
         </mxCell>
         <mxCell id="c_dm" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="DungeonMaster" vertex="1">

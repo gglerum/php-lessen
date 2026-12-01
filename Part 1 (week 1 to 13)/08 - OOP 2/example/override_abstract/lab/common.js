@@ -124,7 +124,7 @@ class Enemy extends Combatant
 }
 `;
 
-// abstract_classes.php: abstracte Combatant met een abstracte attack()
+// abstract_classes.php: abstracte Combatant met een abstracte getAttackDamage()
 const LISTING_ABSTRACT_COMBATANT = `abstract class Combatant
 {
     protected string $name;
@@ -138,7 +138,7 @@ const LISTING_ABSTRACT_COMBATANT = `abstract class Combatant
         $this->armorRating = $armorRating; // @c-armor
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 `;
 
@@ -146,7 +146,7 @@ const LISTING_ABSTRACT_PLAYER = `class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10); // @c-pattack
     }
@@ -163,7 +163,7 @@ const LISTING_ABSTRACT_ENEMY = `class Enemy extends Combatant
         $this->threatLevel = $threatLevel; // @c-extra
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4; // @c-eattack
     }
@@ -210,12 +210,12 @@ const MEMBERS_ABSTRACT = {
         text: 'Van een abstracte class kun je geen object maken met new. Je kunt er alleen van erven.',
     },
     abstractMethod: {
-        title: 'abstract public function attack(): int;',
-        code: 'abstract public function attack(): int;',
-        text: 'Een method zonder body. Elke child van Combatant moet attack() zelf schrijven, anders geeft PHP een Fatal error.',
+        title: 'abstract public function getAttackDamage(): int;',
+        code: 'abstract public function getAttackDamage(): int;',
+        text: 'Een method zonder body. Elke child van Combatant moet getAttackDamage() zelf schrijven, anders geeft PHP een Fatal error.',
     },
     implementations: {
-        title: 'Elke child schrijft zijn eigen attack()',
+        title: 'Elke child schrijft zijn eigen getAttackDamage()',
         code: 'Player: 10 + intdiv($this->experiencePoints, 10)\nEnemy: $this->threatLevel * 4',
         text: 'Dezelfde naam en hetzelfde return type, maar een andere uitkomst. De parent weet dat elke Combatant kan aanvallen, de child bepaalt hoe.',
     },
@@ -238,7 +238,7 @@ const MEMBERS_ABSTRACT_BUG = {
     child: {
         title: 'Enemy is een echte class',
         code: 'class Enemy extends Combatant',
-        text: 'Enemy schrijft de abstracte attack() zelf. Daarom kun je van Enemy wel een object maken.',
+        text: 'Enemy schrijft de abstracte getAttackDamage() zelf. Daarom kun je van Enemy wel een object maken.',
     },
 };
 

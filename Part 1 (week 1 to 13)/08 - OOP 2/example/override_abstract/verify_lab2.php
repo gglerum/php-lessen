@@ -74,14 +74,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -102,7 +102,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -134,7 +134,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -176,14 +176,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -204,7 +204,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -236,7 +236,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -278,14 +278,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -306,7 +306,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -338,7 +338,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -355,7 +355,7 @@ CODE,
         ['22', 'Goblin is verslagen en laat een dolk vallen', '-26'],
     ],
     [
-        '4 Elke child zijn eigen attack()',
+        '4 Elke child zijn eigen getAttackDamage()',
         <<<'CODE'
 abstract class Combatant
 {
@@ -385,14 +385,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -413,7 +413,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -445,7 +445,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -454,7 +454,7 @@ class Enemy extends Combatant
 $player = new Player("Aragorn", 100, 5);
 $enemy = new Enemy("Goblin", 30, 2, "een dolk", 3);
 
-echo $player->attack() + $enemy->attack();
+echo $player->getAttackDamage() + $enemy->getAttackDamage();
 CODE,
         ['32'],
     ],
@@ -489,14 +489,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -517,7 +517,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -549,7 +549,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -590,14 +590,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -618,7 +618,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -650,7 +650,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -660,7 +660,7 @@ class Merchant extends Combatant
 {
 }
 CODE,
-        ['Fatal error: Class Merchant contains 1 abstract method and must therefore be declared abstract or implement the remaining method (Combatant::attack)'],
+        ['Fatal error: Class Merchant contains 1 abstract method and must therefore be declared abstract or implement the remaining method (Combatant::getAttackDamage)'],
     ],
 ];
 

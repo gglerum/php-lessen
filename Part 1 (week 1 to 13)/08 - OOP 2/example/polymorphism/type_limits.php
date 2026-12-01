@@ -30,14 +30,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -45,7 +45,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -68,7 +68,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -80,7 +80,7 @@ class Potion
 
 function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . " valt aan voor " . $combatant->attack() . " schade\n";
+    echo $combatant->getName() . " valt aan voor " . $combatant->getAttackDamage() . " schade\n";
 }
 
 // Wat mag er in een parameter van het type Combatant? Alles wat van Combatant erft.

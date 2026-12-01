@@ -34,14 +34,14 @@ const LISTING_ABSTRACT = `abstract class Combatant
         return $this->health; // @c-get
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10); // @c-pattack
     }
@@ -57,7 +57,7 @@ class Enemy extends Combatant
         $this->threatLevel = $threatLevel; // @c-extra
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4; // @c-eattack
     }
@@ -67,14 +67,14 @@ class Enemy extends Combatant
 // een functie met een Combatant als parameter
 const LISTING_ANNOUNCE = `function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . " valt aan voor " . $combatant->attack() . " schade\\n"; // @a-echo
+    echo $combatant->getName() . " valt aan voor " . $combatant->getAttackDamage() . " schade\\n"; // @a-echo
 }
 `;
 
 // twee Combatants als parameter
 const LISTING_FIGHT = `function fight(Combatant $attacker, Combatant $target): void
 {
-    $target->takeDamage($attacker->attack()); // @f-hit
+    $target->takeDamage($attacker->getAttackDamage()); // @f-hit
 }
 `;
 
@@ -152,14 +152,14 @@ const MEMBERS_ANNOUNCE = {
         text: 'Het type van de parameter is de parent. Elk object van een class die van Combatant erft past erin: een Player, een Enemy en later ook een class die nog niet bestaat.',
     },
     attack: {
-        title: '$combatant->attack()',
-        code: '$combatant->attack()',
-        text: 'PHP kijkt bij het uitvoeren naar het object zelf, niet naar het type dat bij de parameter staat. Bij een Player draait Player::attack() en bij een Enemy Enemy::attack().',
+        title: '$combatant->getAttackDamage()',
+        code: '$combatant->getAttackDamage()',
+        text: 'PHP kijkt bij het uitvoeren naar het object zelf, niet naar het type dat bij de parameter staat. Bij een Player draait Player::getAttackDamage() en bij een Enemy Enemy::getAttackDamage().',
     },
     abstractMethod: {
-        title: 'abstract public function attack(): int;',
-        code: 'abstract public function attack(): int;',
-        text: 'Omdat attack() abstract is, weet PHP zeker dat elke Combatant hem heeft. Daarom mag announce() hem altijd aanroepen.',
+        title: 'abstract public function getAttackDamage(): int;',
+        code: 'abstract public function getAttackDamage(): int;',
+        text: 'Omdat getAttackDamage() abstract is, weet PHP zeker dat elke Combatant hem heeft. Daarom mag announce() hem altijd aanroepen.',
     },
 };
 
@@ -170,9 +170,9 @@ const MEMBERS_FIGHT = {
         text: 'Beide parameters hebben het type van de parent. Daardoor werkt dezelfde functie voor elke combinatie: een Enemy tegen een Player, een Player tegen een Enemy of twee Players.',
     },
     hit: {
-        title: '$target->takeDamage($attacker->attack())',
-        code: '$target->takeDamage($attacker->attack());',
-        text: 'De aanvaller bepaalt met zijn eigen attack() hoeveel schade er is. takeDamage() staat in Combatant en rekent voor iedereen hetzelfde.',
+        title: '$target->takeDamage($attacker->getAttackDamage())',
+        code: '$target->takeDamage($attacker->getAttackDamage());',
+        text: 'De aanvaller bepaalt met zijn eigen getAttackDamage() hoeveel schade er is. takeDamage() staat in Combatant en rekent voor iedereen hetzelfde.',
     },
 };
 
@@ -306,13 +306,13 @@ function getterSteps(at, label, frame, id, value, echoText) {
     ];
 }
 
-// announce($x): de parameter wijst naar het object en attack() van dat object draait
-// (at = regel van de aanroep in het script, cls = echte class van het object, attackLabel = regel van attack() in die class)
+// announce($x): de parameter wijst naar het object en getAttackDamage() van dat object draait
+// (at = regel van de aanroep in het script, cls = echte class van het object, attackLabel = regel van getAttackDamage() in die class)
 function announceSteps({ at, id, cls, name, damage, attackLabel }) {
     return [
         { at, say: `announce() krijgt het object mee. De parameter $combatant heeft het type Combatant, maar het object is een ${cls}: een ${cls} is ook een Combatant, dus dit mag.`, ops: [['push', 'announce()', { combatant: ref(id) }]] },
-        { at: 'a-echo', say: `De functie roept $combatant->attack() aan. Hij weet niet dat het een ${cls} is, maar PHP kijkt naar het object zelf en gebruikt ${cls}::attack().`, ops: [['push', `${cls}::attack()`, { this: ref(id) }]] },
-        { at: attackLabel, say: `${cls}::attack() geeft ${damage} terug.`, ops: [['ret', damage]] },
+        { at: 'a-echo', say: `De functie roept $combatant->getAttackDamage() aan. Hij weet niet dat het een ${cls} is, maar PHP kijkt naar het object zelf en gebruikt ${cls}::getAttackDamage().`, ops: [['push', `${cls}::getAttackDamage()`, { this: ref(id) }]] },
+        { at: attackLabel, say: `${cls}::getAttackDamage() geeft ${damage} terug.`, ops: [['ret', damage]] },
         { at: 'a-echo', say: `Het frame verdwijnt en announce() toont de tekst met de naam en ${damage}.`, ops: [['pop'], ['echo', `${name} valt aan voor ${damage} schade`]] },
         { at, say: 'announce() is klaar en zijn frame verdwijnt.', ops: [['pop']] },
     ];

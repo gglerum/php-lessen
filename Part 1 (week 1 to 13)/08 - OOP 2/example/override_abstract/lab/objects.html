@@ -119,22 +119,22 @@ echo $enemy->describe(); // @echo2`,
     },
     {
         title: 'Een abstracte class',
-        intro: 'Combatant is abstract en heeft een abstracte attack(). Player en Enemy schrijven die elk op hun eigen manier. Druk op Afspelen of op Verder.',
+        intro: 'Combatant is abstract en heeft een abstracte getAttackDamage(). Player en Enemy schrijven die elk op hun eigen manier. Druk op Afspelen of op Verder.',
         members: MEMBERS_ABSTRACT,
         code: LISTING_ABSTRACT_COMBATANT + '\n' + LISTING_ABSTRACT_PLAYER + '\n' + LISTING_ABSTRACT_ENEMY + `
 $player = new Player("Aragorn", 100, 5); // @new1
 $enemy = new Enemy("Goblin", 30, 2, 3); // @new2
-echo $player->attack() . "\\n"; // @echo1
-echo $enemy->attack(); // @echo2`,
+echo $player->getAttackDamage() . "\\n"; // @echo1
+echo $enemy->getAttackDamage(); // @echo2`,
         steps: [
             ...inheritedCtorSteps('new1', 'Player', 'o1', 'player', 'Aragorn', 100, 5, { experiencePoints: 100 }, 'Player'),
             ...childCtorSteps({ at: 'new2', cls: 'Enemy', id: 'o2', varName: 'enemy', name: 'Goblin', health: 30, armorRating: 2, extraProp: 'threatLevel', extraValue: 3 }),
-            { at: 'echo1', say: 'In Combatant heeft attack() geen body: hij is abstract. Daarom heeft Player zelf een attack() geschreven en gebruikt PHP die.', ops: [['push', 'Player::attack()', { this: ref('o1') }]] },
+            { at: 'echo1', say: 'In Combatant heeft getAttackDamage() geen body: hij is abstract. Daarom heeft Player zelf een getAttackDamage() geschreven en gebruikt PHP die.', ops: [['push', 'Player::getAttackDamage()', { this: ref('o1') }]] },
             { at: 'c-pattack', say: 'Een speler wordt sterker met ervaring: 10 + 100 / 10 = 20.', ops: [['ret', 20]] },
             { at: 'echo1', say: 'Het frame verdwijnt en het script toont 20.', ops: [['pop'], ['echo', '20']] },
-            { at: 'echo2', say: 'Dezelfde naam en hetzelfde return type, maar Enemy heeft zijn eigen versie van attack().', ops: [['push', 'Enemy::attack()', { this: ref('o2') }]] },
+            { at: 'echo2', say: 'Dezelfde naam en hetzelfde return type, maar Enemy heeft zijn eigen versie van getAttackDamage().', ops: [['push', 'Enemy::getAttackDamage()', { this: ref('o2') }]] },
             { at: 'c-eattack', say: 'Een vijand wordt gevaarlijker met zijn dreigingsniveau: 3 * 4 = 12.', ops: [['ret', 12]] },
-            { at: 'echo2', say: 'Het script toont 12. Je kunt op elke Combatant attack() aanroepen: de parent dwingt af dat elke child hem heeft.', ops: [['pop'], ['echo', '12']] },
+            { at: 'echo2', say: 'Het script toont 12. Je kunt op elke Combatant getAttackDamage() aanroepen: de parent dwingt af dat elke child hem heeft.', ops: [['pop'], ['echo', '12']] },
         ],
     },
 ];

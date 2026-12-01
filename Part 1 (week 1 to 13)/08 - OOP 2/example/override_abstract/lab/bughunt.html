@@ -121,18 +121,18 @@ echo "Health: " . $enemy->getHealth(); // @echo`,
         members: MEMBERS_ABSTRACT_BUG,
         code: LISTING_ABSTRACT_COMBATANT + '\n' + LISTING_ABSTRACT_ENEMY + `
 $enemy = new Combatant("Goblin", 30, 2); // @new
-echo $enemy->attack(); // @echo`,
+echo $enemy->getAttackDamage(); // @echo`,
         steps: [
             { at: 'new', say: 'new probeert een object van Combatant te maken. Combatant is abstract: een abstracte class is alleen bedoeld om van te erven. PHP geeft een Error en het script stopt.', ops: [['fatal', 'Cannot instantiate abstract class Combatant']] },
         ],
         fixed: {
-            intro: 'Gecorrigeerd: we maken een object van Enemy, een class die attack() zelf schrijft. Verwacht: "12".',
+            intro: 'Gecorrigeerd: we maken een object van Enemy, een class die getAttackDamage() zelf schrijft. Verwacht: "12".',
             code: LISTING_ABSTRACT_COMBATANT + '\n' + LISTING_ABSTRACT_ENEMY + `
 $enemy = new Enemy("Goblin", 30, 2, 3); // @new
-echo $enemy->attack(); // @echo`,
+echo $enemy->getAttackDamage(); // @echo`,
             steps: [
                 ...childCtorSteps({ at: 'new', cls: 'Enemy', id: 'o1', varName: 'enemy', name: 'Goblin', health: 30, armorRating: 2, extraProp: 'threatLevel', extraValue: 3 }),
-                { at: 'echo', say: 'attack() staat in Enemy zelf.', ops: [['push', 'Enemy::attack()', { this: ref('o1') }]] },
+                { at: 'echo', say: 'getAttackDamage() staat in Enemy zelf.', ops: [['push', 'Enemy::getAttackDamage()', { this: ref('o1') }]] },
                 { at: 'c-eattack', say: '3 * 4 = 12.', ops: [['ret', 12]] },
                 { at: 'echo', say: 'Het script toont 12.', ops: [['pop'], ['echo', '12']] },
             ],
@@ -154,8 +154,8 @@ const quizzes = [
         question: 'Waarom geeft PHP een Error bij de regel met new?',
         options: [
             ['Combatant heeft geen constructor.', 'Nee: Combatant heeft gewoon een constructor. Het probleem is dat je van een abstracte class geen object kunt maken.'],
-            ['Combatant is abstract, dus je kunt er geen object van maken. Je maakt een object van een child die attack() schrijft.', 'Klopt. Een abstracte class is een blauwdruk voor andere classes.'],
-            ['attack() mag niet zonder body bestaan.', 'Nee: in een abstracte class mag een method juist zonder body. Elke child moet hem dan wel schrijven.'],
+            ['Combatant is abstract, dus je kunt er geen object van maken. Je maakt een object van een child die getAttackDamage() schrijft.', 'Klopt. Een abstracte class is een blauwdruk voor andere classes.'],
+            ['getAttackDamage() mag niet zonder body bestaan.', 'Nee: in een abstracte class mag een method juist zonder body. Elke child moet hem dan wel schrijven.'],
         ],
         correct: 1,
     },

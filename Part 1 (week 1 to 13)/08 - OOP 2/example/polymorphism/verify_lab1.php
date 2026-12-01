@@ -74,14 +74,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -97,7 +97,7 @@ class Enemy extends Combatant
         $this->threatLevel = $threatLevel;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -105,7 +105,7 @@ class Enemy extends Combatant
 
 function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . " valt aan voor " . $combatant->attack() . " schade\n";
+    echo $combatant->getName() . " valt aan voor " . $combatant->getAttackDamage() . " schade\n";
 }
 
 $player = new Player("Aragorn", 100, 5);
@@ -146,14 +146,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -169,7 +169,7 @@ class Enemy extends Combatant
         $this->threatLevel = $threatLevel;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -177,7 +177,7 @@ class Enemy extends Combatant
 
 function fight(Combatant $attacker, Combatant $target): void
 {
-    $target->takeDamage($attacker->attack());
+    $target->takeDamage($attacker->getAttackDamage());
 }
 
 $enemy = new Enemy("Goblin", 30, 2, 3);

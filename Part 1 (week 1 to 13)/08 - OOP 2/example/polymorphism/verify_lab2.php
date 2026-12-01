@@ -74,14 +74,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -89,7 +89,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -112,7 +112,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -120,7 +120,7 @@ class Enemy extends Combatant
 
 function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . ": " . $combatant->attack() . "\n";
+    echo $combatant->getName() . ": " . $combatant->getAttackDamage() . "\n";
 }
 
 announce(new Player("Aragorn", 100, 5));
@@ -159,14 +159,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -174,7 +174,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -197,7 +197,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -211,7 +211,7 @@ $combatants = [
 
 $total = 0;
 foreach ($combatants as $combatant) {
-    $total = $total + $combatant->attack();
+    $total = $total + $combatant->getAttackDamage();
 }
 echo $total;
 CODE,
@@ -248,14 +248,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -263,7 +263,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -286,7 +286,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -298,7 +298,7 @@ class Potion
 
 function announce(Combatant $combatant): void
 {
-    echo $combatant->getName() . ": " . $combatant->attack() . "\n";
+    echo $combatant->getName() . ": " . $combatant->getAttackDamage() . "\n";
 }
 
 announce(new Potion());
@@ -336,14 +336,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -351,7 +351,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -374,7 +374,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -421,14 +421,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -436,7 +436,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -459,7 +459,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -503,14 +503,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -518,7 +518,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -541,7 +541,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -585,14 +585,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -600,7 +600,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -623,7 +623,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -674,14 +674,14 @@ abstract class Combatant
         return $this->health;
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -689,7 +689,7 @@ class Player extends Combatant
 
 class Npc extends Combatant
 {
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -712,7 +712,7 @@ class Enemy extends Combatant
         return $this->loot;
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -759,14 +759,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -787,7 +787,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -819,7 +819,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -827,13 +827,13 @@ class Enemy extends Combatant
 
 class Boss extends Enemy
 {
-    public function attack(int $bonus): int
+    public function getAttackDamage(int $bonus): int
     {
-        return parent::attack() + $bonus;
+        return parent::getAttackDamage() + $bonus;
     }
 }
 CODE,
-        ['Fatal error: Declaration of Boss::attack(int $bonus): int must be compatible with Enemy::attack(): int'],
+        ['Fatal error: Declaration of Boss::getAttackDamage(int $bonus): int must be compatible with Enemy::getAttackDamage(): int'],
     ],
     [
         '10 Een extra optionele parameter',
@@ -866,14 +866,14 @@ abstract class Combatant
         return $this->name . " (" . $this->health . " health)";
     }
 
-    abstract public function attack(): int;
+    abstract public function getAttackDamage(): int;
 }
 
 class Player extends Combatant
 {
     private int $experiencePoints = 100;
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 10 + intdiv($this->experiencePoints, 10);
     }
@@ -894,7 +894,7 @@ class Npc extends Combatant
         return $this->name . " zegt: \"" . $this->dialogue . "\"";
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return 1;
     }
@@ -926,7 +926,7 @@ class Enemy extends Combatant
         }
     }
 
-    public function attack(): int
+    public function getAttackDamage(): int
     {
         return $this->threatLevel * 4;
     }
@@ -934,15 +934,15 @@ class Enemy extends Combatant
 
 class Boss extends Enemy
 {
-    public function attack(bool $critical = false): int
+    public function getAttackDamage(bool $critical = false): int
     {
-        return parent::attack() * ($critical ? 2 : 1);
+        return parent::getAttackDamage() * ($critical ? 2 : 1);
     }
 }
 
 $boss = new Boss("Smaug", 500, 20, "goud", 5);
-echo $boss->attack() . "\n";
-echo $boss->attack(true) . "\n";
+echo $boss->getAttackDamage() . "\n";
+echo $boss->getAttackDamage(true) . "\n";
 CODE,
         ['20', '40'],
     ],
