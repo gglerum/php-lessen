@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 3: Zoek de fout</title>
+    <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main class="wide">
+    <p class="muted"><a href="index.html">Alle labs</a></p>
+    <h1>Lab 3: Zoek de fout</h1>
+    <p class="muted">Elk script doet iets anders dan bedoeld. Bekijk de code, beantwoord de vraag en volg daarna het programma stap voor stap om te zien waar het misgaat. Met de knop Gecorrigeerd zie je de oplossing.</p>
+
+    <noscript><p class="noscript">Dit lab heeft JavaScript nodig.</p></noscript>
+
+    <nav aria-label="Scenario's"><ol id="steps"></ol></nav>
+    <h2 id="title"></h2>
+
+    <form class="quiz" id="quiz"></form>
+
+    <div class="debugger">
+        <div class="left">
+            <div class="listing" id="listing" role="region" aria-label="Code" tabindex="0"></div>
+
+            <div class="variants" id="variants" role="group" aria-label="Versie van het script" hidden>
+                <button type="button" class="secondary" data-variant="bug" aria-pressed="true">Met de fout</button>
+                <button type="button" class="secondary" data-variant="fixed" aria-pressed="false">Gecorrigeerd</button>
+            </div>
+
+            <div class="feedback say-box" id="say-wrap" aria-live="polite">
+                <strong class="counter" id="counter"></strong>
+                <p id="say"></p>
+            </div>
+
+            <div class="toolbar" role="group" aria-label="Besturing">
+                <button type="button" class="secondary" id="first" aria-label="Terug naar het begin">&#9198; Begin</button>
+                <button type="button" class="secondary" id="back" aria-label="Een stap terug">&#9664; Terug</button>
+                <button type="button" class="primary" id="play">&#9654; Afspelen</button>
+                <button type="button" class="secondary" id="forward" aria-label="Een stap verder">Verder &#9654;</button>
+                <label>Snelheid
+                    <select id="speed">
+                        <option value="2600">Langzaam</option>
+                        <option value="1700" selected>Normaal</option>
+                        <option value="800">Snel</option>
+                    </select>
+                </label>
+            </div>
+            <div class="scrub">
+                <label for="scrubber" class="muted">Sleep om naar een stap te springen</label>
+                <input type="range" id="scrubber" min="0" max="1" value="0" step="1">
+            </div>
+            <p class="muted keys">Toetsenbord: pijltje links en rechts om te stappen, spatie om af te spelen of te pauzeren.</p>
+        </div>
+
+        <div class="right">
+            <p class="muted">Het nieuwste frame staat bovenaan de stack. Een pijl loopt van een variabele naar het object waar die naar wijst. Wat in de laatste stap veranderd is, heeft een rand.</p>
+            <div class="memory2" id="memory">
+                <svg id="arrows" aria-hidden="true"></svg>
+                <section class="col stack" aria-label="Stack">
+                    <h3>Stack: frames en variabelen</h3>
+                    <div id="stack-body"></div>
+                </section>
+                <section class="col heap" aria-label="Objecten">
+                    <h3>Objecten</h3>
+                    <div id="heap-body"></div>
+                </section>
+            </div>
+            <section class="panel" id="output" aria-label="Uitvoer van het script">
+                <h3>Uitvoer van het script</h3>
+                <div class="body" id="output-body"></div>
+            </section>
+        </div>
+    </div>
+
+    <details class="classpanel" id="classpanel" open></details>
+</main>
+
+<script src="common.js"></script>
+<script src="stepper.js"></script>
+<script>
+// Elke stap noemt een regel (label achter de code, zoals "// @call1") en wat die regel doet met de stack en de objecten.
+const SCRIPT_MOVED = `
+$controller = new UserController(); // @new-c
+$service = new UserService(); // @new-s
+$creation = new UserCreationService(); // @new-cs
+$controller->removeUser($service, "Anna"); // @call1
+$controller->addUser($creation, "Bob"); // @call2`;
+
+const SCRIPT_UPDATE = `
+$controller = new UserController(); // @new-c
+$service = new UserService(); // @new-s
+$controller->addUser($service, "Anna"); // @call1
+$controller->updateUser($service, "Bobby"); // @call2`;
+
+// de stappen die in beide versies van een scenario hetzelfde zijn
+const movedStart = [
+    ...newSteps('new-c', 'UserController', 'o1', 'controller'),
+    ...newSteps('new-s', 'UserService', 'o2', 'service'),
+    ...newSteps('new-cs', 'UserCreationService', 'o3', 'creation'),
+    ...serviceSteps({ at: 'call1', outer: 'UserController::removeUser()', thisId: 'o1', type: 'UserRemove', id: 'o2', cls: 'UserService', name: 'Anna', method: 'remove', innerAt: 'c-remove', bodyAt: 's-remove', effectSay: 'Verwijderen werkt: die code is niet verplaatst.', effectOps: [['echo', 'UserService verwijdert Anna']] }),
+];
+
+const updateStart = [
+    ...newSteps('new-c', 'UserController', 'o1', 'controller'),
+    ...newSteps('new-s', 'UserService', 'o2', 'service'),
+    ...serviceSteps({ at: 'call1', outer: 'UserController::addUser()', thisId: 'o1', type: 'UserAdd', id: 'o2', cls: 'UserService', name: 'Anna', method: 'add', innerAt: 'c-add', bodyAt: 's-add', effectSay: 'Toevoegen werkt.', effectOps: [['echo', 'Toegevoegd: Anna']] }),
+];
+
+const scenarios = [
+    {
+        title: 'Na het verhuizen',
+        intro: 'add() is verplaatst van UserService naar UserCreationService. Verwacht: eerst verwijderen en daarna toevoegen, dus twee regels. Druk op Afspelen en kijk wat er echt gebeurt.',
+        members: MEMBERS_BUG_CLASS,
+        code: LISTING_ADD_REMOVE + '\n' + LISTING_MOVED + '\n' + LISTING_CONTROLLER_BUG_CLASS + SCRIPT_MOVED,
+        steps: [
+            ...movedStart,
+            { at: 'call2', say: 'addUser() vraagt een UserService. Het object is een UserCreationService, en dat is geen UserService. PHP geeft een TypeError en het script stopt.', ops: [['fatal', 'TypeError: UserController::addUser(): Argument #1 ($service) must be of type UserService, UserCreationService given']] },
+        ],
+        fixed: {
+            intro: 'Gecorrigeerd: addUser() vraagt de interface UserAdd in plaats van de class. Verwacht: twee regels.',
+            code: LISTING_ADD_REMOVE + '\n' + LISTING_MOVED + '\n' + LISTING_CONTROLLER + SCRIPT_MOVED,
+            steps: [
+                ...movedStart,
+                ...serviceSteps({ at: 'call2', outer: 'UserController::addUser()', thisId: 'o1', type: 'UserAdd', id: 'o3', cls: 'UserCreationService', name: 'Bob', method: 'add', innerAt: 'c-add', bodyAt: 'cs-add', effectSay: 'De nieuwe class doet het toevoegen.', effectOps: [['echo', 'UserCreationService voegt toe: Bob']] }),
+            ],
+        },
+    },
+    {
+        title: 'De method is er toch?',
+        intro: 'UserService heeft een add() en een update(). Verwacht: twee regels. Druk op Afspelen en kijk wat er echt gebeurt.',
+        members: MEMBERS_BUG_IMPLEMENTS,
+        code: LISTING_UPDATE_INTERFACES + '\n' + updateService('UserAdd') + '\n' + LISTING_UPDATE_CONTROLLER + SCRIPT_UPDATE,
+        steps: [
+            ...updateStart,
+            { at: 'call2', say: 'updateUser() vraagt een UserUpdate. UserService heeft wel een update(), maar UserUpdate staat niet achter implements. Voor PHP is het dus geen UserUpdate: een TypeError en het script stopt.', ops: [['fatal', 'TypeError: UserController::updateUser(): Argument #1 ($service) must be of type UserUpdate, UserService given']] },
+        ],
+        fixed: {
+            intro: 'Gecorrigeerd: UserService implementeert nu ook UserUpdate. Verwacht: twee regels.',
+            code: LISTING_UPDATE_INTERFACES + '\n' + updateService('UserAdd, UserUpdate') + '\n' + LISTING_UPDATE_CONTROLLER + SCRIPT_UPDATE,
+            steps: [
+                ...updateStart,
+                ...serviceSteps({ at: 'call2', outer: 'UserController::updateUser()', thisId: 'o1', type: 'UserUpdate', id: 'o2', cls: 'UserService', name: 'Bobby', method: 'update', innerAt: 'c-update', bodyAt: 's-update', effectSay: 'Nu werkt aanpassen ook.', effectOps: [['echo', 'Aangepast: Bobby']] }),
+            ],
+        },
+    },
+];
+
+const quizzes = [
+    {
+        question: 'Waarom geeft addUser($creation, "Bob") een TypeError?',
+        options: [
+            ['UserCreationService heeft geen add().', 'Nee: add() is juist naar deze class verplaatst.'],
+            ['De parameter van addUser() heeft de class UserService als type, en een UserCreationService is geen UserService.', 'Klopt. Vraag je de interface UserAdd, dan past elke class die hem implementeert en maakt het niet uit waar de code staat.'],
+            ['Je mag add() niet naar een andere class verplaatsen.', 'Nee: dat mag prima. De controller was alleen te streng over welk object hij wilde.'],
+        ],
+        correct: 1,
+    },
+    {
+        question: 'Waarom geeft updateUser($service, "Bobby") een TypeError?',
+        options: [
+            ['Een object mag maar één interface gebruiken.', 'Nee: een class mag zoveel interfaces implementeren als je wilt.'],
+            ['De method update() is niet public.', 'Nee: update() is public. Kijk naar de regel met implements.'],
+            ['UserService heeft wel een update(), maar zegt niet dat hij UserUpdate implementeert.', 'Klopt. Alleen implements maakt van een object een UserUpdate.'],
+        ],
+        correct: 2,
+    },
+];
+
+const panel = document.getElementById('classpanel');
+
+function showMembers() {
+    const n = parseInt(location.hash.replace('#', ''), 10);
+    const scenario = scenarios[n >= 1 && n <= scenarios.length ? n - 1 : 0];
+    renderMembers(panel, scenario.members, 'De onderdelen');
+}
+
+window.addEventListener('hashchange', showMembers);
+showMembers();
+
+const quizForm = document.getElementById('quiz');
+
+function renderQuiz() {
+    const n = parseInt(location.hash.replace('#', ''), 10);
+    const index = n >= 1 && n <= quizzes.length ? n - 1 : 0;
+    const quiz = quizzes[index];
+
+    quizForm.replaceChildren();
+    const fieldset = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = quiz.question;
+    fieldset.append(legend);
+
+    quiz.options.forEach(([text], i) => {
+        const label = document.createElement('label');
+        label.className = 'option';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.value = String(i);
+        label.append(input, text);
+        fieldset.append(label);
+    });
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    const button = document.createElement('button');
+    button.type = 'submit';
+    button.textContent = 'Controleer';
+    actions.append(button);
+
+    const result = document.createElement('div');
+    result.setAttribute('aria-live', 'polite');
+
+    quizForm.append(fieldset, actions, result);
+
+    quizForm.onsubmit = (event) => {
+        event.preventDefault();
+        const chosen = quizForm.querySelector('input[name="answer"]:checked');
+        result.replaceChildren();
+        const box = document.createElement('div');
+        if (!chosen) {
+            box.className = 'feedback warn';
+            box.textContent = 'Kies eerst een antwoord.';
+        } else {
+            const i = parseInt(chosen.value, 10);
+            const isCorrect = i === quiz.correct;
+            box.className = 'feedback ' + (isCorrect ? 'ok' : 'warn');
+            const strong = document.createElement('strong');
+            strong.textContent = isCorrect ? 'Goed.' : 'Niet helemaal.';
+            box.append(strong, quiz.options[i][1]);
+        }
+        result.append(box);
+    };
+}
+
+window.addEventListener('hashchange', renderQuiz);
+
+renderQuiz();
+createStepper({ scenarios });
+</script>
+</body>
+</html>

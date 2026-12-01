@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+// Autoloading komt later, voor nu laden we elk bestand zelf.
+// De volgorde maakt uit: een interface moet geladen zijn voor de class die hem implementeert.
+require_once __DIR__ . '/Contracts/UserAdd.php';
+require_once __DIR__ . '/Models/User.php';
+require_once __DIR__ . '/Repositories/UserRepository.php';
+require_once __DIR__ . '/Services/MailService.php';
+require_once __DIR__ . '/Services/UserService.php';
+require_once __DIR__ . '/Controllers/UserController.php';

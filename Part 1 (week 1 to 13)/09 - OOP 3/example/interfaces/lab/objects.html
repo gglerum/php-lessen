@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 1: Interfaces</title>
+    <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main class="wide">
+    <p class="muted"><a href="index.html">Alle labs</a></p>
+    <h1>Lab 1: Interfaces</h1>
+    <p class="muted">Volg een programma regel voor regel. Je ziet wat er gebeurt als een functie een interface als type vraagt: welke code draait er en wat verandert er als je code naar een andere class verplaatst?</p>
+
+    <noscript><p class="noscript">Dit lab heeft JavaScript nodig.</p></noscript>
+
+    <nav aria-label="Scenario's"><ol id="steps"></ol></nav>
+    <h2 id="title"></h2>
+
+    <div class="debugger">
+        <div class="left">
+            <div class="listing" id="listing" role="region" aria-label="Code" tabindex="0"></div>
+
+            <div class="feedback say-box" id="say-wrap" aria-live="polite">
+                <strong class="counter" id="counter"></strong>
+                <p id="say"></p>
+            </div>
+
+            <div class="toolbar" role="group" aria-label="Besturing">
+                <button type="button" class="secondary" id="first" aria-label="Terug naar het begin">&#9198; Begin</button>
+                <button type="button" class="secondary" id="back" aria-label="Een stap terug">&#9664; Terug</button>
+                <button type="button" class="primary" id="play">&#9654; Afspelen</button>
+                <button type="button" class="secondary" id="forward" aria-label="Een stap verder">Verder &#9654;</button>
+                <label>Snelheid
+                    <select id="speed">
+                        <option value="2600">Langzaam</option>
+                        <option value="1700" selected>Normaal</option>
+                        <option value="800">Snel</option>
+                    </select>
+                </label>
+            </div>
+            <div class="scrub">
+                <label for="scrubber" class="muted">Sleep om naar een stap te springen</label>
+                <input type="range" id="scrubber" min="0" max="1" value="0" step="1">
+            </div>
+            <p class="muted keys">Toetsenbord: pijltje links en rechts om te stappen, spatie om af te spelen of te pauzeren.</p>
+        </div>
+
+        <div class="right">
+            <p class="muted">Het nieuwste frame staat bovenaan de stack. Een pijl loopt van een variabele naar het object waar die naar wijst. Wat in de laatste stap veranderd is, heeft een rand.</p>
+            <div class="memory2" id="memory">
+                <svg id="arrows" aria-hidden="true"></svg>
+                <section class="col stack" aria-label="Stack">
+                    <h3>Stack: frames en variabelen</h3>
+                    <div id="stack-body"></div>
+                </section>
+                <section class="col heap" aria-label="Objecten">
+                    <h3>Objecten</h3>
+                    <div id="heap-body"></div>
+                </section>
+            </div>
+            <section class="panel" id="output" aria-label="Uitvoer van het script">
+                <h3>Uitvoer van het script</h3>
+                <div class="body" id="output-body"></div>
+            </section>
+        </div>
+    </div>
+
+    <details class="classpanel" id="classpanel" open></details>
+</main>
+
+<script src="common.js"></script>
+<script src="stepper.js"></script>
+<script>
+// Elke stap noemt een regel (label achter de code, zoals "// @call1") en wat die regel doet met de stack en de objecten.
+const scenarios = [
+    {
+        title: 'Welke add() draait?',
+        intro: 'register() vraagt een UserAdd. We geven hem eerst een ConsoleUserService en daarna een ListUserService. Let op welke add() draait. Druk op Afspelen of op Verder.',
+        members: MEMBERS_TWO_ADDERS,
+        code: LISTING_TWO_ADDERS + `
+$console = new ConsoleUserService(); // @new1
+$list = new ListUserService(); // @new2
+register($console, "Anna"); // @call1
+register($list, "Bob"); // @call2
+echo count($list->getNames()); // @echo`,
+        steps: [
+            ...newSteps('new1', 'ConsoleUserService', 'o1', 'console'),
+            ...newSteps('new2', 'ListUserService', 'o2', 'list', { names: [] }),
+            ...serviceSteps({ at: 'call1', outer: 'register()', type: 'UserAdd', id: 'o1', cls: 'ConsoleUserService', name: 'Anna', method: 'add', innerAt: 'r-add', bodyAt: 'console-add', effectSay: 'Deze add() toont de naam op het scherm.', effectOps: [['echo', 'Toegevoegd: Anna']] }),
+            ...serviceSteps({ at: 'call2', outer: 'register()', type: 'UserAdd', id: 'o2', cls: 'ListUserService', name: 'Bob', method: 'add', innerAt: 'r-add', bodyAt: 'list-add', effectSay: 'Dezelfde regel in register(), maar nu draait een andere add(). Die toont niets en bewaart de naam in de array.', effectOps: [['prop', 'o2', 'names', ['Bob']]] }),
+            { at: 'echo', say: 'getNames() hoort niet bij de interface. Hier mag het, want $list is een ListUserService.', ops: [['push', 'ListUserService::getNames()', { this: ref('o2') }]] },
+            { at: 'list-get', say: 'getNames() geeft de array terug.', ops: [['ret', ['Bob']]] },
+            { at: 'echo', say: 'count() telt 1 naam en echo toont het.', ops: [['pop'], ['echo', '1']] },
+        ],
+    },
+    {
+        title: 'Code verplaatsen naar een nieuwe class',
+        intro: 'Eerst doet OldUserService alles. Daarna staat add() in UserCreationService. Let op de controller: verandert daar iets? Druk op Afspelen of op Verder.',
+        members: MEMBERS_MOVE,
+        code: LISTING_ADD_REMOVE + '\n' + LISTING_BEFORE_AFTER + '\n' + LISTING_CONTROLLER + `
+$controller = new UserController(); // @new-c
+$old = new OldUserService(); // @new-old
+$controller->addUser($old, "Anna"); // @call1
+$creation = new UserCreationService(); // @new-cs
+$controller->addUser($creation, "Bob"); // @call2
+$controller->removeUser($old, "Anna"); // @call3`,
+        steps: [
+            ...newSteps('new-c', 'UserController', 'o1', 'controller'),
+            ...newSteps('new-old', 'OldUserService', 'o2', 'old'),
+            ...serviceSteps({ at: 'call1', outer: 'UserController::addUser()', thisId: 'o1', type: 'UserAdd', id: 'o2', cls: 'OldUserService', name: 'Anna', method: 'add', innerAt: 'c-add', bodyAt: 'old-add', effectSay: 'Voor het verhuizen: de add() van de oude class draait.', effectOps: [['echo', 'OldUserService voegt toe: Anna']] }),
+            ...newSteps('new-cs', 'UserCreationService', 'o3', 'creation'),
+            ...serviceSteps({ at: 'call2', outer: 'UserController::addUser()', thisId: 'o1', type: 'UserAdd', id: 'o3', cls: 'UserCreationService', name: 'Bob', method: 'add', innerAt: 'c-add', bodyAt: 'cs-add', effectSay: 'Na het verhuizen: dezelfde regel in de controller voert nu de add() van de nieuwe class uit. Aan de controller is niets veranderd.', effectOps: [['echo', 'UserCreationService voegt toe: Bob']] }),
+            ...serviceSteps({ at: 'call3', outer: 'UserController::removeUser()', thisId: 'o1', type: 'UserRemove', id: 'o2', cls: 'OldUserService', name: 'Anna', method: 'remove', innerAt: 'c-remove', bodyAt: 'old-remove', effectSay: 'Verwijderen is niet verhuisd en blijft bij de oude class.', effectOps: [['echo', 'OldUserService verwijdert Anna']] }),
+        ],
+    },
+    {
+        title: 'Eén object, twee interfaces',
+        intro: 'RecordingUserService implementeert UserAdd en UserRemove. Twee functies vragen elk hun eigen interface. Kijk waar de pijlen naartoe wijzen.',
+        members: MEMBERS_RECORDING,
+        code: LISTING_ADD_REMOVE + '\n' + LISTING_RECORDING + `
+$service = new RecordingUserService(); // @new1
+register($service, "Anna"); // @call1
+unregister($service, "Anna"); // @call2
+echo count($service->getLog()); // @echo`,
+        steps: [
+            ...newSteps('new1', 'RecordingUserService', 'o1', 'service', { log: [] }),
+            ...serviceSteps({ at: 'call1', outer: 'register()', type: 'UserAdd', id: 'o1', cls: 'RecordingUserService', name: 'Anna', method: 'add', innerAt: 'r-add', bodyAt: 'rec-add', effectSay: 'add() schrijft "+Anna" in het log van het object.', effectOps: [['prop', 'o1', 'log', ['+Anna']]] }),
+            ...serviceSteps({ at: 'call2', outer: 'unregister()', type: 'UserRemove', id: 'o1', cls: 'RecordingUserService', name: 'Anna', method: 'remove', innerAt: 'u-remove', bodyAt: 'rec-remove', effectSay: 'remove() schrijft in hetzelfde log: het is hetzelfde object, alleen door een andere interface bekeken.', effectOps: [['prop', 'o1', 'log', ['+Anna', '-Anna']]] }),
+            { at: 'echo', say: 'We vragen het log op.', ops: [['push', 'RecordingUserService::getLog()', { this: ref('o1') }]] },
+            { at: 'rec-get', say: 'getLog() geeft de array met twee regels terug.', ops: [['ret', ['+Anna', '-Anna']]] },
+            { at: 'echo', say: 'count() telt er 2.', ops: [['pop'], ['echo', '2']] },
+        ],
+    },
+    {
+        title: 'extends en instanceof',
+        intro: 'undoRemove() vraagt een UserRemove. Alleen een object dat ook UserRestore implementeert kan terugzetten. Druk op Afspelen of op Verder.',
+        members: MEMBERS_RESTORE,
+        code: LISTING_RESTORE + `
+$permanent = new PermanentRemovalService(); // @new1
+$archive = new ArchivingRemovalService(); // @new2
+undoRemove($permanent, "Anna"); // @call1
+undoRemove($archive, "Bob"); // @call2`,
+        steps: [
+            ...newSteps('new1', 'PermanentRemovalService', 'o1', 'permanent'),
+            ...newSteps('new2', 'ArchivingRemovalService', 'o2', 'archive'),
+            { at: 'call1', say: 'undoRemove() krijgt de PermanentRemovalService. Die is een UserRemove, dus dit mag.', ops: [['push', 'undoRemove()', { service: ref('o1'), name: 'Anna' }]] },
+            { at: 'undo-if', say: 'Is het object een UserRestore? Nee. Door de ! ervoor is de voorwaarde true.', ops: [] },
+            { at: 'undo-no', say: 'De functie toont dat het niet kan. Door de return daarna wordt restore() niet aangeroepen.', ops: [['echo', 'Terugzetten kan niet']] },
+            { at: 'call1', say: 'undoRemove() is klaar.', ops: [['pop']] },
+            { at: 'call2', say: 'undoRemove() krijgt de ArchivingRemovalService. UserRestore breidt UserRemove uit, dus het is ook een UserRemove.', ops: [['push', 'undoRemove()', { service: ref('o2'), name: 'Bob' }]] },
+            { at: 'undo-if', say: 'Is het object een UserRestore? Ja. De voorwaarde is dus false en de if wordt overgeslagen.', ops: [] },
+            { at: 'undo-yes', say: 'Nu mag restore() worden aangeroepen.', ops: [['push', 'ArchivingRemovalService::restore()', { this: ref('o2'), name: 'Bob' }]] },
+            { at: 'a-restore', say: 'restore() toont de tekst.', ops: [['echo', 'Bob is teruggezet']] },
+            { at: 'undo-yes', say: 'restore() is klaar.', ops: [['pop']] },
+            { at: 'call2', say: 'undoRemove() is klaar.', ops: [['pop']] },
+        ],
+    },
+];
+
+const panel = document.getElementById('classpanel');
+
+function showMembers() {
+    const n = parseInt(location.hash.replace('#', ''), 10);
+    const scenario = scenarios[n >= 1 && n <= scenarios.length ? n - 1 : 0];
+    renderMembers(panel, scenario.members, 'De onderdelen');
+}
+
+window.addEventListener('hashchange', showMembers);
+showMembers();
+createStepper({ scenarios });
+</script>
+</body>
+</html>
