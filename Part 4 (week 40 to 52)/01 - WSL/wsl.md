@@ -37,7 +37,7 @@ Let op drie dingen:
 - `STATE`: `Running` of `Stopped`. `Stopped` is geen probleem, hij start vanzelf als je hem gebruikt.
 - `VERSION`: dit moet `2` zijn. WSL 1 kan geen Docker draaien.
 
-Staat er `Ubuntu` met `VERSION 2`, dan kun je door naar [de eerste commando's](#de-eerste-commandos).
+Staat er `Ubuntu` met `VERSION 2`, dan kun je door naar [bijwerken](#bijwerken).
 
 ## Installeren
 
@@ -63,33 +63,16 @@ En zorg dat nieuwe distributies meteen versie 2 zijn:
 wsl --set-default-version 2
 ```
 
-## De eerste commando's
+## Bijwerken
 
-Open Ubuntu via het startmenu, of typ `wsl` in PowerShell. Alles vanaf hier typ je in **Ubuntu**.
+Open Ubuntu via het startmenu, of typ `wsl` in PowerShell. Alles vanaf hier typ je in **Ubuntu**. De commando's om rond te lopen ken je uit [Linux basis](../00%20-%20Linux%20basis/linux_1.md).
 
-Eerst updaten:
+Werk eerst alles bij:
 
 ```bash
 sudo apt update
 sudo apt upgrade
 ```
-
-`apt` is de package manager van Ubuntu, vergelijkbaar met wat Composer voor PHP packages doet. `sudo` betekent: voer dit uit als administrator. Daarvoor vraagt hij je Linux wachtwoord.
-
-Even rondkijken:
-
-```bash
-pwd                      # in welke map sta ik?
-ls -la                   # wat staat hier, ook verborgen bestanden
-mkdir projects           # map maken
-cd projects              # map in
-echo "hello" > test.txt  # bestand maken met inhoud
-cat test.txt             # inhoud tonen
-rm test.txt              # weggooien, zonder prullenbak
-cd ~                     # terug naar je home map
-```
-
-Let op: `rm` vraagt niets en er is geen prullenbak. Kijk dus goed wat er achter staat.
 
 ## Waar zet je je code?
 

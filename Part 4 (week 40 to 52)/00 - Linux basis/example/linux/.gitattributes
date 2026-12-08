@@ -1,0 +1,2 @@
+# Een shell script met Windows regeleindes start niet in Linux
+*.sh text eol=lf
