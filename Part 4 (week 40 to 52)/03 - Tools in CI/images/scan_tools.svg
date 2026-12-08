@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2178" width="900" height="2178" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">De soorten tools in de scanner container</title><desc id="d">Per soort: waar de naam voor staat, wat het doel is, waarom het in CI zit en welke tools erbij horen.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2933"/></marker></defs>
+<rect width="900" height="2178" fill="#ffffff"/>
+<text x="20" y="36" font-size="24" fill="#1f2933" text-anchor="start" font-weight="600">Wat zit er in de scanner container?</text>
+<text x="20" y="64" font-size="14" fill="#1f2933" text-anchor="start">CI = Continuous Integration: bij elke push haalt een schone machine je code op</text>
+<text x="20" y="84" font-size="14" fill="#1f2933" text-anchor="start">en controleert hem. Faalt de controle, dan gaat de wijziging niet door.</text>
+<text x="20" y="130" font-size="17" fill="#1f2933" text-anchor="start" font-weight="600">Leest alleen je bestanden: je code draait niet</text>
+<rect x="20" y="144" width="860" height="240" rx="10" fill="#e3f0ff" stroke="#1d64c2" stroke-width="2"/>
+<circle cx="56" cy="182" r="24" fill="#1d64c2"/>
+<g transform="translate(56 182)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-3" cy="-3" r="8"/><path d="M3 3 L11 11"/></g>
+<text x="94" y="178" font-size="18" fill="#1d64c2" text-anchor="start" font-weight="600">SAST  ·  Static Application Security Testing</text>
+<text x="94" y="200" font-size="14" fill="#52606d" text-anchor="start">Statisch: je eigen code onderzoeken zonder hem te draaien.</text>
+<path d="M36 216 H864" stroke="#1d64c2" stroke-width="1"/>
+<text x="36" y="240" font-size="14" fill="#1d64c2" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="261" font-size="14" fill="#1f2933" text-anchor="start">Fouten en beveiligingslekken in je eigen code vinden, zoals SQL</text>
+<text x="36" y="281" font-size="14" fill="#1f2933" text-anchor="start">injection en XSS (Cross-Site Scripting).</text>
+<text x="36" y="314" font-size="14" fill="#1d64c2" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="335" font-size="14" fill="#1f2933" text-anchor="start">Zulke lekken zie je niet door de app gewoon te gebruiken. Elke</text>
+<text x="36" y="355" font-size="14" fill="#1f2933" text-anchor="start">push wordt gecontroleerd voordat de code op de server staat.</text>
+<rect x="552" y="226" width="316" height="148" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="248" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app sast</text>
+<text x="566" y="272" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">phpstan</text>
+<text x="678" y="272" font-size="12" fill="#1f2933" text-anchor="start">types en aanroepen</text>
+<text x="566" y="294" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">psalm</text>
+<text x="678" y="294" font-size="12" fill="#1f2933" text-anchor="start">hetzelfde, andere regels</text>
+<text x="566" y="316" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">psalm-taint</text>
+<text x="678" y="316" font-size="12" fill="#1f2933" text-anchor="start">volgt invoer van gebruikers</text>
+<text x="566" y="338" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">semgrep</text>
+<text x="678" y="338" font-size="12" fill="#1f2933" text-anchor="start">bekende foute patronen</text>
+<text x="566" y="360" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">deptrac</text>
+<text x="678" y="360" font-size="12" fill="#1f2933" text-anchor="start">afspraken tussen lagen</text>
+<rect x="20" y="398" width="860" height="224" rx="10" fill="#fff0dd" stroke="#b45f06" stroke-width="2"/>
+<circle cx="56" cy="436" r="24" fill="#b45f06"/>
+<g transform="translate(56 436)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -12 L11 -6 V7 L0 13 L-11 7 V-6 Z M-11 -6 L0 0 L11 -6 M0 0 V13"/></g>
+<text x="94" y="432" font-size="18" fill="#b45f06" text-anchor="start" font-weight="600">SCA  ·  Software Composition Analysis</text>
+<text x="94" y="454" font-size="14" fill="#52606d" text-anchor="start">Onderzoeken uit welke onderdelen (packages) je software bestaat.</text>
+<path d="M36 470 H864" stroke="#b45f06" stroke-width="1"/>
+<text x="36" y="494" font-size="14" fill="#b45f06" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="515" font-size="14" fill="#1f2933" text-anchor="start">Bekende lekken in code van anderen vinden. Zo&#x27;n lek heeft een CVE</text>
+<text x="36" y="535" font-size="14" fill="#1f2933" text-anchor="start">nummer (Common Vulnerabilities and Exposures).</text>
+<text x="36" y="568" font-size="14" fill="#b45f06" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="589" font-size="14" fill="#1f2933" text-anchor="start">Een package kan morgen onveilig blijken zonder dat jij iets</text>
+<text x="36" y="609" font-size="14" fill="#1f2933" text-anchor="start">verandert. Draai dit daarom ook op een vast tijdstip.</text>
+<rect x="552" y="480" width="316" height="132" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="502" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app sca</text>
+<text x="566" y="526" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">composer-audit</text>
+<text x="678" y="526" font-size="12" fill="#1f2933" text-anchor="start">PHP packages</text>
+<text x="566" y="548" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">npm-audit</text>
+<text x="678" y="548" font-size="12" fill="#1f2933" text-anchor="start">JavaScript packages</text>
+<text x="566" y="570" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">trivy</text>
+<text x="678" y="570" font-size="12" fill="#1f2933" text-anchor="start">packages en Dockerfile</text>
+<rect x="20" y="636" width="860" height="204" rx="10" fill="#fde8e8" stroke="#b42318" stroke-width="2"/>
+<circle cx="56" cy="674" r="24" fill="#b42318"/>
+<g transform="translate(56 674)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-6" cy="0" r="6"/><path d="M0 0 H13 M8 0 V6 M13 0 V5"/></g>
+<text x="94" y="670" font-size="18" fill="#b42318" text-anchor="start" font-weight="600">Secrets: geheimen (geen afkorting)</text>
+<text x="94" y="692" font-size="14" fill="#52606d" text-anchor="start">Wachtwoorden, tokens en API keys.</text>
+<path d="M36 708 H864" stroke="#b42318" stroke-width="1"/>
+<text x="36" y="732" font-size="14" fill="#b42318" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="753" font-size="14" fill="#1f2933" text-anchor="start">Voorkomen dat een geheim in git terechtkomt, ook in oude commits.</text>
+<text x="36" y="786" font-size="14" fill="#b42318" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="807" font-size="14" fill="#1f2933" text-anchor="start">Wat gepusht is moet je als gelekt zien. Hoe eerder je het weet,</text>
+<text x="36" y="827" font-size="14" fill="#1f2933" text-anchor="start">hoe eerder je de sleutel vervangt.</text>
+<rect x="552" y="718" width="316" height="112" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="740" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app secrets</text>
+<text x="566" y="764" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">gitleaks</text>
+<text x="678" y="764" font-size="12" fill="#1f2933" text-anchor="start">zoekt sleutels in git</text>
+<rect x="20" y="854" width="860" height="218" rx="10" fill="#f1eafd" stroke="#6b3fb0" stroke-width="2"/>
+<circle cx="56" cy="892" r="24" fill="#6b3fb0"/>
+<g transform="translate(56 892)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 -9 H11 M-11 -3 H5 M-11 3 H11 M-11 9 H2"/></g>
+<text x="94" y="888" font-size="18" fill="#6b3fb0" text-anchor="start" font-weight="600">Style: opmaak en spelling (geen afkorting)</text>
+<text x="94" y="910" font-size="14" fill="#52606d" text-anchor="start">Hoe de code eruitziet, niet wat hij doet.</text>
+<path d="M36 926 H864" stroke="#6b3fb0" stroke-width="1"/>
+<text x="36" y="950" font-size="14" fill="#6b3fb0" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="971" font-size="14" fill="#1f2933" text-anchor="start">Iedereen in het team schrijft code op dezelfde manier.</text>
+<text x="36" y="1004" font-size="14" fill="#6b3fb0" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="1025" font-size="14" fill="#1f2933" text-anchor="start">De code review gaat over de inhoud in plaats van over spaties, en</text>
+<text x="36" y="1045" font-size="14" fill="#1f2933" text-anchor="start">een diff laat alleen echte wijzigingen zien.</text>
+<rect x="552" y="936" width="316" height="126" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="958" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app style</text>
+<text x="566" y="982" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">pint</text>
+<text x="678" y="982" font-size="12" fill="#1f2933" text-anchor="start">opmaak van PHP</text>
+<text x="566" y="1004" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">prettier</text>
+<text x="678" y="1004" font-size="12" fill="#1f2933" text-anchor="start">opmaak van frontend</text>
+<text x="566" y="1026" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">eslint</text>
+<text x="678" y="1026" font-size="12" fill="#1f2933" text-anchor="start">slechte gewoontes in JS</text>
+<text x="566" y="1048" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">cspell</text>
+<text x="678" y="1048" font-size="12" fill="#1f2933" text-anchor="start">spelling</text>
+<rect x="20" y="1086" width="860" height="224" rx="10" fill="#e0f4f4" stroke="#0f6e6e" stroke-width="2"/>
+<circle cx="56" cy="1124" r="24" fill="#0f6e6e"/>
+<g transform="translate(56 1124)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 -2 A10 10 0 0 1 8 -7 M8 -13 V-6 H1 M10 2 A10 10 0 0 1 -8 7 M-8 13 V6 H-1"/></g>
+<text x="94" y="1120" font-size="18" fill="#0f6e6e" text-anchor="start" font-weight="600">Quality: kwaliteit van de code (geen afkorting)</text>
+<text x="94" y="1142" font-size="14" fill="#52606d" text-anchor="start">Is de code eenvoudig en kloppen de types?</text>
+<path d="M36 1158 H864" stroke="#0f6e6e" stroke-width="1"/>
+<text x="36" y="1182" font-size="14" fill="#0f6e6e" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="1203" font-size="14" fill="#1f2933" text-anchor="start">Onnodig ingewikkelde of verouderde PHP vinden, en typefouten in</text>
+<text x="36" y="1223" font-size="14" fill="#1f2933" text-anchor="start">TypeScript.</text>
+<text x="36" y="1256" font-size="14" fill="#0f6e6e" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="1277" font-size="14" fill="#1f2933" text-anchor="start">Rommel stapelt zich ongemerkt op (technical debt). Elke wijziging</text>
+<text x="36" y="1297" font-size="14" fill="#1f2933" text-anchor="start">gaat langs dezelfde lat.</text>
+<rect x="552" y="1168" width="316" height="132" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="1190" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app quality</text>
+<text x="566" y="1214" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">rector</text>
+<text x="678" y="1214" font-size="12" fill="#1f2933" text-anchor="start">moderner PHP (dry run)</text>
+<text x="566" y="1236" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">types</text>
+<text x="678" y="1236" font-size="12" fill="#1f2933" text-anchor="start">typecontrole TypeScript</text>
+<text x="20" y="1350" font-size="17" fill="#1f2933" text-anchor="start" font-weight="600">Voert je code uit</text>
+<rect x="20" y="1364" width="860" height="224" rx="10" fill="#e4f5e9" stroke="#1e7a3c" stroke-width="2"/>
+<circle cx="56" cy="1402" r="24" fill="#1e7a3c"/>
+<g transform="translate(56 1402)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 0 L-3 8 L11 -8"/></g>
+<text x="94" y="1398" font-size="18" fill="#1e7a3c" text-anchor="start" font-weight="600">Tests: geautomatiseerde tests (geen afkorting)</text>
+<text x="94" y="1420" font-size="14" fill="#52606d" text-anchor="start">Code die jouw code uitprobeert.</text>
+<path d="M36 1436 H864" stroke="#1e7a3c" stroke-width="1"/>
+<text x="36" y="1460" font-size="14" fill="#1e7a3c" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="1481" font-size="14" fill="#1f2933" text-anchor="start">Controleren dat de code doet wat hij moet doen, en dat je tests</text>
+<text x="36" y="1501" font-size="14" fill="#1f2933" text-anchor="start">echt iets controleren.</text>
+<text x="36" y="1534" font-size="14" fill="#1e7a3c" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="1555" font-size="14" fill="#1f2933" text-anchor="start">Wat gisteren werkte moet vandaag nog werken, ook na een wijziging</text>
+<text x="36" y="1575" font-size="14" fill="#1f2933" text-anchor="start">van een ander.</text>
+<rect x="552" y="1446" width="316" height="132" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="1468" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app tests</text>
+<text x="566" y="1492" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">phpunit</text>
+<text x="678" y="1492" font-size="12" fill="#1f2933" text-anchor="start">tests en coverage</text>
+<text x="566" y="1514" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">infection</text>
+<text x="678" y="1514" font-size="12" fill="#1f2933" text-anchor="start">mutation testing</text>
+<text x="566" y="1536" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">vitest</text>
+<text x="678" y="1536" font-size="12" fill="#1f2933" text-anchor="start">tests voor JavaScript</text>
+<rect x="20" y="1602" width="860" height="244" rx="10" fill="#e3f0ff" stroke="#1d64c2" stroke-width="2"/>
+<circle cx="56" cy="1640" r="24" fill="#1d64c2"/>
+<g transform="translate(56 1640)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="12"/><path d="M-12 0 H12 M0 -12 C-8 -5 -8 5 0 12 C8 5 8 -5 0 -12"/></g>
+<text x="94" y="1636" font-size="18" fill="#1d64c2" text-anchor="start" font-weight="600">DAST  ·  Dynamic Application Security Testing</text>
+<text x="94" y="1658" font-size="14" fill="#52606d" text-anchor="start">Dynamisch: de draaiende applicatie onderzoeken, van buitenaf.</text>
+<path d="M36 1674 H864" stroke="#1d64c2" stroke-width="1"/>
+<text x="36" y="1698" font-size="14" fill="#1d64c2" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="1719" font-size="14" fill="#1f2933" text-anchor="start">Zien wat een bezoeker of aanvaller ziet, zoals ontbrekende</text>
+<text x="36" y="1739" font-size="14" fill="#1f2933" text-anchor="start">security headers. ZAP is van OWASP (Open Worldwide Application</text>
+<text x="36" y="1759" font-size="14" fill="#1f2933" text-anchor="start">Security Project).</text>
+<text x="36" y="1792" font-size="14" fill="#1d64c2" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="1813" font-size="14" fill="#1f2933" text-anchor="start">Sommige problemen bestaan pas als de app draait. Het rapport staat</text>
+<text x="36" y="1833" font-size="14" fill="#1f2933" text-anchor="start">alleen in reports/, niet in SonarQube.</text>
+<rect x="552" y="1684" width="316" height="152" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="1706" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app dast</text>
+<text x="566" y="1730" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">zap</text>
+<text x="678" y="1730" font-size="12" fill="#1f2933" text-anchor="start">Zed Attack Proxy</text>
+<rect x="20" y="1860" width="860" height="204" rx="10" fill="#fff0dd" stroke="#b45f06" stroke-width="2"/>
+<circle cx="56" cy="1898" r="24" fill="#b45f06"/>
+<g transform="translate(56 1898)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 6 V-12 M-8 -4 L0 -12 L8 -4 M-11 12 H11"/></g>
+<text x="94" y="1894" font-size="18" fill="#b45f06" text-anchor="start" font-weight="600">Deploy: op de server zetten (geen afkorting)</text>
+<text x="94" y="1916" font-size="14" fill="#52606d" text-anchor="start">Alleen voor Laravel projecten.</text>
+<path d="M36 1932 H864" stroke="#b45f06" stroke-width="1"/>
+<text x="36" y="1956" font-size="14" fill="#b45f06" text-anchor="start" font-weight="600">Doel</text>
+<text x="36" y="1977" font-size="14" fill="#1f2933" text-anchor="start">Controleren dat de migrations en de caches van Laravel werken.</text>
+<text x="36" y="2010" font-size="14" fill="#b45f06" text-anchor="start" font-weight="600">Waarom in CI</text>
+<text x="36" y="2031" font-size="14" fill="#1f2933" text-anchor="start">Een kapotte migration wil je in CI ontdekken, niet halverwege het</text>
+<text x="36" y="2051" font-size="14" fill="#1f2933" text-anchor="start">bijwerken van de server.</text>
+<rect x="552" y="1942" width="316" height="112" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="566" y="1964" font-size="12" fill="#52606d" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app deploy</text>
+<text x="566" y="1988" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">migrations</text>
+<text x="678" y="1988" font-size="12" fill="#1f2933" text-anchor="start">heen, terug en weer</text>
+<text x="566" y="2010" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, monospace">deploy-check</text>
+<text x="678" y="2010" font-size="12" fill="#1f2933" text-anchor="start">caches van Laravel</text>
+<rect x="20" y="2082" width="860" height="78" rx="10" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+<text x="36" y="2108" font-size="15" fill="#1f2933" text-anchor="start" font-weight="600">Zelf kiezen wat je draait</text>
+<text x="36" y="2132" font-size="13" fill="#1f2933" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app</text>
+<text x="36" y="2150" font-size="12" fill="#52606d" text-anchor="start">alles</text>
+<text x="250" y="2132" font-size="13" fill="#1f2933" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app sast sca secrets</text>
+<text x="250" y="2150" font-size="12" fill="#52606d" text-anchor="start">een paar soorten</text>
+<text x="600" y="2132" font-size="13" fill="#1f2933" text-anchor="start" font-family="Consolas, Menlo, monospace">./scan app phpstan</text>
+<text x="600" y="2150" font-size="12" fill="#52606d" text-anchor="start">één tool</text>
+</svg>

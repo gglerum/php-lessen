@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 770" width="1100" height="770" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Dezelfde scan in CI, met GitHub Actions of Jenkins</title><desc id="d">Na een git push start GitHub Actions of Jenkins dezelfde scanner container. Die stuurt de resultaten naar een SonarQube server die altijd draait. De exit code bepaalt of de wijziging gemerged mag worden.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2933"/></marker></defs>
+<rect width="1100" height="770" fill="#ffffff"/>
+<text x="20" y="34" font-size="22" fill="#1f2933" text-anchor="start" font-weight="600">Dezelfde scan in CI: GitHub Actions of Jenkins</text>
+<text x="20" y="58" font-size="14" fill="#52606d" text-anchor="start">Kies er één. De scan zelf is in beide gevallen precies hetzelfde.</text>
+<rect x="250" y="80" width="170" height="60" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="335" y="116" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="600">jij</text>
+<rect x="660" y="80" width="230" height="60" rx="10" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+<text x="775" y="106" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="600">GitHub</text>
+<text x="775" y="126" font-size="13" fill="#52606d" text-anchor="middle">repository van je project</text>
+<path d="M420 110 L658 110" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<text x="540" y="100" font-size="14" fill="#1f2933" text-anchor="middle" font-family="Consolas, Menlo, monospace">1. git push</text>
+<path d="M720 140 L720 170 L290 170 L290 218" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<path d="M830 140 L830 218" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<text x="305" y="196" font-size="13" fill="#1f2933" text-anchor="start">2a. start de workflow</text>
+<text x="845" y="196" font-size="13" fill="#1f2933" text-anchor="start">2b. webhook</text>
+<rect x="60" y="220" width="440" height="230" rx="10" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+<text x="280" y="250" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="600">GitHub Actions</text>
+<text x="280" y="272" font-size="13" fill="#52606d" text-anchor="middle">runner: elke keer een nieuwe machine van GitHub</text>
+<text x="280" y="291" font-size="13" fill="#1f2933" text-anchor="middle" font-family="Consolas, Menlo, monospace">.github/workflows/quality.yml</text>
+<text x="280" y="312" font-size="13" fill="#1f2933" text-anchor="middle">haalt je code en dev-quality-tools op, en start:</text>
+<rect x="100" y="324" width="360" height="92" rx="10" fill="#e3f0ff" stroke="#1d64c2" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="280" y="352" font-size="16" fill="#1d64c2" text-anchor="middle" font-weight="600">container: scanner</text>
+<text x="280" y="378" font-size="15" fill="#1f2933" text-anchor="middle" font-family="Consolas, Menlo, monospace">./tools/scan app</text>
+<text x="280" y="401" font-size="12" fill="#52606d" text-anchor="middle">dezelfde stappen als op je eigen computer</text>
+<text x="280" y="438" font-size="13" fill="#52606d" text-anchor="middle">niets zelf te beheren</text>
+<rect x="600" y="220" width="440" height="230" rx="10" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+<text x="820" y="250" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="600">Jenkins</text>
+<text x="820" y="272" font-size="13" fill="#52606d" text-anchor="middle">eigen server, met een agent die Docker heeft</text>
+<text x="820" y="291" font-size="13" fill="#1f2933" text-anchor="middle" font-family="Consolas, Menlo, monospace">Jenkinsfile</text>
+<text x="820" y="312" font-size="13" fill="#1f2933" text-anchor="middle">haalt je code en dev-quality-tools op, en start:</text>
+<rect x="640" y="324" width="360" height="92" rx="10" fill="#e3f0ff" stroke="#1d64c2" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="820" y="352" font-size="16" fill="#1d64c2" text-anchor="middle" font-weight="600">container: scanner</text>
+<text x="820" y="378" font-size="15" fill="#1f2933" text-anchor="middle" font-family="Consolas, Menlo, monospace">./tools/scan app</text>
+<text x="820" y="401" font-size="12" fill="#52606d" text-anchor="middle">dezelfde stappen als op je eigen computer</text>
+<text x="820" y="438" font-size="13" fill="#52606d" text-anchor="middle">zelf installeren en bijwerken</text>
+<rect x="300" y="520" width="500" height="120" rx="10" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+<text x="550" y="544" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600">SonarQube server: altijd aan, bereikbaar voor de CI machine</text>
+<rect x="320" y="558" width="210" height="66" rx="10" fill="#e4f5e9" stroke="#1e7a3c" stroke-width="2"/>
+<text x="425" y="586" font-size="15" fill="#1e7a3c" text-anchor="middle" font-weight="600">container: sonarqube</text>
+<text x="425" y="608" font-size="12" fill="#1f2933" text-anchor="middle">resultaten en Quality Gate</text>
+<rect x="590" y="558" width="190" height="66" rx="10" fill="#fff0dd" stroke="#b45f06" stroke-width="2"/>
+<text x="685" y="586" font-size="15" fill="#b45f06" text-anchor="middle" font-weight="600">container: db</text>
+<text x="685" y="608" font-size="12" fill="#1f2933" text-anchor="middle">geschiedenis</text>
+<path d="M530 591 L588 591" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<path d="M330 450 L330 485 L400 485 L400 518" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<path d="M770 450 L770 485 L700 485 L700 518" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<text x="550" y="476" font-size="13" fill="#1f2933" text-anchor="middle">3. resultaten (SONAR_HOST_URL + SONAR_TOKEN)</text>
+<text x="550" y="500" font-size="13" fill="#1f2933" text-anchor="middle">4. Quality Gate terug</text>
+<rect x="380" y="690" width="340" height="62" rx="10" fill="#ffffff" stroke="#7b8794" stroke-width="2"/>
+<text x="550" y="716" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600">5. exit code van de scan</text>
+<text x="550" y="738" font-size="13" fill="#1f2933" text-anchor="middle">de uitslag gaat terug naar GitHub</text>
+<rect x="40" y="690" width="270" height="62" rx="10" fill="#e4f5e9" stroke="#1e7a3c" stroke-width="2"/>
+<text x="175" y="716" font-size="15" fill="#1e7a3c" text-anchor="middle" font-weight="600">0: groen</text>
+<text x="175" y="738" font-size="13" fill="#1f2933" text-anchor="middle">mergen mag</text>
+<rect x="790" y="690" width="270" height="62" rx="10" fill="#fde8e8" stroke="#b42318" stroke-width="2"/>
+<text x="925" y="716" font-size="15" fill="#b42318" text-anchor="middle" font-weight="600">niet 0: rood</text>
+<text x="925" y="738" font-size="13" fill="#1f2933" text-anchor="middle">merge geblokkeerd</text>
+<path d="M60 380 L30 380 L30 664 L440 664 L440 688" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1040 380 L1070 380 L1070 664 L660 664 L660 688" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<path d="M380 721 L312 721" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720 721 L788 721" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#a)"/>
+</svg>

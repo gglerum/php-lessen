@@ -36,6 +36,10 @@ Scan ze allebei (zie [Dockerfile en Compose](../02%20-%20Docker/docker_2.md#het-
 | **DAST** (Dynamic Application Security Testing) | Wat ziet iemand die mijn draaiende site bezoekt? | Ja |
 | **Deploy** | Kan dit op de server worden gezet? | Ja |
 
+Dit zijn ze allemaal bij elkaar: waar de naam voor staat, wat het doel is, waarom ze in CI zitten en wat je achter `./scan` typt.
+
+![Infographic van de acht soorten tools in de scanner container](images/scan_tools.svg)
+
 ## SAST: de code lezen
 
 ### PHPStan
@@ -341,6 +345,16 @@ Elke tool schrijft zijn eigen rapport. **SonarQube** verzamelt die, doet zelf oo
 
 LETOP: de standaard Quality Gate kijkt alleen naar **nieuwe** code. Je eerste scan slaagt dus, ook met alle problemen van `library_voor`. Kijk bij **Issues**, niet alleen naar het groene label.
 
+### Welke container doet wat?
+
+![De containers tijdens een scan: scanner, sonarqube en db](images/scan_containers.svg)
+
+Let op drie dingen:
+
+- Niet elke tool heeft een eigen container. Alle tools, ook ZAP, zitten samen in de `scanner`.
+- De `scanner` kan je project alleen lezen. Hij werkt op een kopie.
+- `scanner` en `sonarqube` vinden elkaar via de **service name** uit `compose.yaml`, net als bij [Compose](../02%20-%20Docker/docker_2.md). Vanuit je browser gebruik je `localhost:9000`.
+
 ## Op je computer en in CI
 
 ### De pre-commit hook
@@ -399,6 +413,39 @@ jobs:
 Geeft `./scan` een andere exit code dan 0, dan wordt de workflow rood. Stel je in GitHub in dat een rode workflow niet gemerged mag worden, dan kan niemand er meer omheen.
 
 Het bouwen van de scanner kost elke keer een aantal minuten. In een groot project bouw je de image één keer en bewaar je hem in een **registry**.
+
+### Jenkins of GitHub Actions, samen met SonarQube
+
+**Jenkins** doet hetzelfde werk als GitHub Actions, maar je draait het zelf.
+
+![Dezelfde scan in CI met GitHub Actions of Jenkins, en een SonarQube server](images/scan_in_ci.svg)
+
+| | GitHub Actions | Jenkins |
+| --- | --- | --- |
+| Waar draait het | Op machines van GitHub | Op je eigen server |
+| De stappen staan in | `.github/workflows/quality.yml` | `Jenkinsfile` |
+| Het token bewaar je in | **Secrets** van de repository | **Credentials** van Jenkins |
+| Uitslag in GitHub | Vanzelf | Met een plugin (GitHub Branch Source) |
+
+In het voorbeeld hierboven staat nog geen SonarQube: zonder `SONAR_TOKEN` draaien de tools wel, maar wordt er niets verstuurd. Wil je dat wel, dan geef je de scan het adres en het token mee:
+
+```yaml
+      - name: Scannen
+        run: ./tools/scan app sast sca secrets tests
+        env:
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          # Anders heet het project in SonarQube "app", naar de map
+          SONAR_PROJECT_KEY: library
+```
+
+De scan wacht op de Quality Gate. Faalt die, dan is de exit code niet 0.
+
+LETOP:
+
+- De SonarQube op jouw laptop is voor GitHub niet te bereiken. Je hebt een server nodig die altijd aan staat.
+- De gratis versie van SonarQube kent geen branches: elke scan komt in hetzelfde project terecht, ook die van een pull request.
+- Draait Jenkins zelf in een container, dan start `./scan` de `scanner` via de Docker van de machine eronder. De mappen moeten daar dan ook bestaan, en toegang tot die Docker is net zo machtig als `root`. Een agent direct op de machine is eenvoudiger.
 
 ## Wat tools niet doen
 
