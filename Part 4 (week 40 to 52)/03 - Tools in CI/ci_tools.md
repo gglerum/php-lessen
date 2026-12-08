@@ -215,7 +215,37 @@ return $this->available;
 
 De scanner draait Rector als **dry run**: hij verandert niets, hij meldt alleen.
 
-CSpell kent geen Nederlands en niet elk technisch woord. In `library_na` staat daarom in `cspell.json` het woord `nosniff` bij `words`. Een tool die valse meldingen geeft moet je instellen, anders gaat iedereen hem negeren.
+#### CSpell en Nederlands
+
+CSpell controleert ook Nederlands, met een extra woordenboek. Dat is handig, want onze namen zijn Engels en onze comments Nederlands. Het woordenboek is een npm package, in het project staat het in `package.json`:
+
+```json
+{
+    "private": true,
+    "devDependencies": {
+        "@cspell/dict-nl-nl": "^2.4.2"
+    }
+}
+```
+
+En in `cspell.json` zet je het aan:
+
+```json
+"language": "en,nl",
+"import": ["@cspell/dict-nl-nl/cspell-ext.json"]
+```
+
+De scanner ziet de `package.json` en installeert het woordenboek zelf. Daardoor draait nu ook `npm audit`, want er zijn npm packages. Wil je CSpell zonder scanner draaien, dan doe je eerst `npm install`.
+
+Ook met twee woordenboeken kent hij niet alles. Bij `library_voor`:
+
+```text
+config/mail.php:9:16 - Unknown word (nepsleutel)
+src/Domain/LoanService.php:17:24 - Unknown word (Availble) fix: (Available)
+src/Domain/LoanService.php:29:10 - Unknown word (recieved) fix: (received)
+```
+
+De laatste twee zijn echte tikfouten. `nepsleutel` is gewoon goed Nederlands. Zulke woorden voeg je toe bij `words`, zoals `nosniff` in `library_na`. Een tool die valse meldingen geeft moet je instellen, anders gaat iedereen hem negeren.
 
 **Waarom in CI:** discussies over spaties verdwijnen uit de code review, en een `diff` laat alleen echte wijzigingen zien.
 

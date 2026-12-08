@@ -1,7 +1,26 @@
 {
     "version": "0.2",
-    "language": "en",
-    "dictionaries": ["php", "softwareTerms"],
-    "ignorePaths": ["vendor/**", "reports/**", "composer.lock", "*.json", "*.yaml", "*.xml", ".gitleaks.toml", "*.neon"],
-    "ignoreRegExpList": ["/\\/\\/.*/g", "/#.*/g", "/'api_key' => '.*'/g"]
+    "language": "en,nl",
+    "import": [
+        "@cspell/dict-nl-nl/cspell-ext.json"
+    ],
+    "dictionaries": [
+        "php",
+        "softwareTerms"
+    ],
+    "ignorePaths": [
+        "vendor/**",
+        "node_modules/**",
+        "reports/**",
+        "composer.lock",
+        "*.json",
+        "*.yaml",
+        "*.xml",
+        "*.dist",
+        ".gitleaks.toml",
+        "*.neon"
+    ],
+    "ignoreRegExpList": [
+        "/'api_key' => '.*'/g"
+    ]
 }
