@@ -1,0 +1,24 @@
+{
+    "name": "frl/library-demo",
+    "description": "Dezelfde bibliotheek, met de problemen opgelost",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "ext-pdo": "*",
+        "twig/twig": "^3.31.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Library\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Library\\Tests\\": "tests/"
+        }
+    }
+}

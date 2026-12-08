@@ -1,0 +1,22 @@
+# Architectuurregels: wie mag wie gebruiken?
+deptrac:
+  paths:
+    - ./src
+  layers:
+    - name: Domain
+      collectors:
+        - type: directory
+          value: src/Domain/.*
+    - name: Infrastructure
+      collectors:
+        - type: directory
+          value: src/Infrastructure/.*
+    - name: Http
+      collectors:
+        - type: directory
+          value: src/Http/.*
+  ruleset:
+    # Domain mag niets anders kennen
+    Domain: []
+    Infrastructure: [Domain]
+    Http: [Domain, Infrastructure]

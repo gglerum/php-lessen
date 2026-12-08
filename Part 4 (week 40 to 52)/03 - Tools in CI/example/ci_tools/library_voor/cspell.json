@@ -1,0 +1,7 @@
+{
+    "version": "0.2",
+    "language": "en",
+    "dictionaries": ["php", "softwareTerms"],
+    "ignorePaths": ["vendor/**", "reports/**", "composer.lock", "*.json", "*.yaml", "*.xml", ".gitleaks.toml", "*.neon"],
+    "ignoreRegExpList": ["/\\/\\/.*/g", "/#.*/g", "/'api_key' => '.*'/g"]
+}
